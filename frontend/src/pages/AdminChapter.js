@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import FnContainer from '../components/FnContainer';
@@ -17,10 +18,10 @@ function AdminChapter() {
   useEffect(() => {
     const fetchChapterData = async () => {
       try {
-       // const response = await axios.get(`https://api.ru-novel.ru/api/booksss/${fictionId}/chapters/${chapterId}`);
+       // const response = await axios.get(`${API_HOST}/api/booksss/${fictionId}/chapters/${chapterId}`);
         // setChapterData(response.data);
 
-        const response = await axios.get(`https://api.ru-novel.ru/api/booksss/${fictionId}`);
+        const response = await axios.get(`${API_HOST}/api/booksss/${fictionId}`);
         setBookData(response.data);
 
          // Find the specific chapter within the book's chapters array
@@ -31,7 +32,7 @@ function AdminChapter() {
            console.error('Chapter not found');
          }
 
-         const authorResponse = await axios.get(`https://api.ru-novel.ru/api/userssssss/${response.data.author}`);
+         const authorResponse = await axios.get(`${API_HOST}/api/userssssss/${response.data.author}`);
         //console.log('Author Data:', authorResponse.data);
         setAuthorData(authorResponse.data);
 

@@ -1,3 +1,4 @@
+import { fixImageUrl } from '../config';
 import React from 'react';
 import { FaCalendar, FaInfoCircle, FaBook, FaComment, FaListAlt } from "react-icons/fa";
 import { FaLocationPin } from "react-icons/fa6";
@@ -19,7 +20,7 @@ const AuthorProfile2 = ({ authorData, onUnfollow }) => {
             />
             { authorData.profilePictureBorder && authorData.profilePictureBorder !== '' && (
               <img
-                src={authorData.profilePictureBorder}
+                src={fixImageUrl(authorData.profilePictureBorder)}
                 alt="Border Frame"
                 className="absolute w-full h-full object-cover"
               />

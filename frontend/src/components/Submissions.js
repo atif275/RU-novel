@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
@@ -25,7 +26,7 @@ const handleViewDetails = (id,title) => {
 
     const fetchSubmissions = async () => {
         try {
-            const response = await fetch(`https://api.ru-novel.ru/api/submissions/author/${username}`, {
+            const response = await fetch(`${API_HOST}/api/submissions/author/${username}`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',

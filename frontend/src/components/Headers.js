@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from 'react-redux';
@@ -9,6 +10,7 @@ export const Header = ({ selectedComponent, breadcrumb }) => {
   const [supportDropdownVisible, setSupportDropdownVisible] = useState(false);
   const [sidebarVisible, setSidebarVisible] = useState(false); // State to manage sidebar visibility
   const user = useSelector((state) => state.userData.user);
+  const isAuthenticated = useSelector((state) => state.userData.isAuthenticated);
   const navigate = useNavigate();
   const toggleSidebar = () => setSidebarVisible(!sidebarVisible);
   const menuItems = [
@@ -23,13 +25,15 @@ export const Header = ({ selectedComponent, breadcrumb }) => {
 
   const handleLogout = () => {
     dispatch(userActions.setLogout(false));
-    localStorage.removeItem('authtoken')
-    localStorage.removeItem('userEmail')
+    localStorage.removeItem('authtoken');
+    localStorage.removeItem('userEmail');
+    localStorage.removeItem('adminLogin');
+    localStorage.setItem('forceLoggedOut', '1');
     navigate('/');
     window.location.reload(); 
   };
   const profilePictureUrl = user.profilePicture
-  // ? `https://api.ru-novel.ru/uploads/${user.profilePicture}`
+  // ? `${API_HOST}/uploads/${user.profilePicture}`
   // : '/default-avatar.png';
 
 
@@ -203,13 +207,24 @@ export const Header = ({ selectedComponent, breadcrumb }) => {
             <Link to="/private/send" className="text-blue-500 hover:text-blue-700">
               <i className="fas fa-envelope"></i>
             </Link>
-            <span className="text-gray-700">Hi, {user.username}</span>
-            <img
-              src={profilePictureUrl}
-              alt={user.username}
-              className="h-8 w-8 rounded-full cursor-pointer"
-              onClick={toggleSidebar} // Toggle sidebar visibility on click
-            />
+            {isAuthenticated && user?.username ? (
+              <>
+                <span className="text-gray-700">Hi, {user.username}</span>
+                <img
+                  src={fixImageUrl(profilePictureUrl)}
+                  alt={user.username}
+                  className="h-8 w-8 rounded-full cursor-pointer"
+                  onClick={toggleSidebar}
+                />
+              </>
+            ) : (
+              <Link
+                to="/login"
+                className="text-blue-500 hover:text-blue-700 font-semibold"
+              >
+                Log In
+              </Link>
+            )}
           </div>
         </div>
         <div className="p-4 flex items-baseline space-x-2">
@@ -246,7 +261,7 @@ export const Header = ({ selectedComponent, breadcrumb }) => {
         </div>
         <div className="p-4 flex flex-col items-center">
           <img
-             src={profilePictureUrl}
+             src={fixImageUrl(profilePictureUrl)}
              alt={user.username}
             className="h-24 w-24 rounded-full mb-3"
           />
@@ -333,7 +348,7 @@ export const Header = ({ selectedComponent, breadcrumb }) => {
 //   //   // Fetch messages when opening the messages div
 //   //   if (!messagesVisible) {
 //   //     try {
-//   //       const response = await fetch("https://api.ru-novel.ru/api/header/messages", {
+//   //       const response = await fetch(`${API_HOST}/api/header/messages`, {
 //   //         method: "POST",
 //   //         headers: {
 //   //           "Content-Type": "application/json",
@@ -364,7 +379,7 @@ export const Header = ({ selectedComponent, breadcrumb }) => {
        
 
 //     try {
-//       const response = await fetch("https://api.ru-novel.ru/api/header/messages", {
+//       const response = await fetch(`${API_HOST}/api/header/messages`, {
 //         method: "POST",
 //         headers: {
 //           "Content-Type": "application/json",
@@ -471,7 +486,7 @@ export const Header = ({ selectedComponent, breadcrumb }) => {
   
     
 //   const profilePictureUrl = user.profilePicture;
-//     // ? `https://api.ru-novel.ru/uploads/${user.profilePicture}`
+//     // ? `${API_HOST}/uploads/${user.profilePicture}`
 //     // : '/default-avatar.png';
 
 //     return (
@@ -534,7 +549,7 @@ export const Header = ({ selectedComponent, breadcrumb }) => {
 //                     onClick={toggleDropdown}
 //                   >
 //                     <img
-//                       src={profilePictureUrl}
+//                       src={fixImageUrl(profilePictureUrl)}
 //                       alt={user.username}
 //                       className="w-7 h-7 lg:w-8 lg:h-8 rounded-full mr-2"
 //                     />

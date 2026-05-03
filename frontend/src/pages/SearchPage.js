@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useState, useEffect } from "react";
 import StarRating from "../components/StarRating";
 import ReactPaginate from "react-paginate";
@@ -42,7 +43,7 @@ const SearchPage = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      const response = await fetch("https://api.ru-novel.ru/api/bookthreads");
+      const response = await fetch(`${API_HOST}/api/bookthreads`);
       const result = await response.json();
       if (response.ok) {
         setBookThreads(result.data);
@@ -113,7 +114,7 @@ const SearchPage = () => {
                                   <img
                                     style={{ height: "160px", width: "110px" }}
                                     className="img-responsive"
-                                    src={book.image}
+                                    src={fixImageUrl(book.image)}
                                     alt={book.title}
                                   />
                                 </Link>

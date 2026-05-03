@@ -1,3 +1,4 @@
+import { fixImageUrl } from '../config';
 import React, { useState } from 'react';
 import { FaBook, FaCommentDots, FaStar, FaStream, FaMailBulk, FaAward, FaUserAlt, FaUser, FaTrophy, FaHeart, FaThumbsUp, FaPen, FaComment } from 'react-icons/fa';
 import { useSelector } from "react-redux";
@@ -40,14 +41,14 @@ function Profile() {
       <div className="relative m-4">
         {/* Background Image (Avatar) */}
         <img
-          src={profilePictureUrl}
+          src={fixImageUrl(profilePictureUrl)}
           alt="Avatar"
           className="w-[75px] h-[75px] object-cover rounded-full"
         />
 
         {/* Overlay Image (Border) */}
         <img
-          src={user.profilePictureBorder}
+          src={fixImageUrl(user.profilePictureBorder)}
           alt="Border"
           className="absolute w-[90px] h-[90px]" // Adjust width and height to fit perfectly around the avatar
           style={{
@@ -57,7 +58,7 @@ function Profile() {
           }} // Center the border image
         />
       </div>
-      {/* <img src={profilePictureUrl}
+      {/* <img src={fixImageUrl(profilePictureUrl)}
         alt={user.username} className="h-24 w-24 rounded-full" /> */}
       {/* Buttons in the upper right corner */}
       <div className="absolute top-0 right-0 flex">

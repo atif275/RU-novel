@@ -50,7 +50,7 @@ Start the server:
 npm run dev
 ```
 
-This will start the Node.js server on `https://api.ru-novel.ru/`.
+This will start the Node.js server on `http://localhost:5001/`.
 
 #### Setting up the Frontend
 
@@ -72,11 +72,11 @@ Start the React development server:
 npm start
 ```
 
-This will serve the frontend on `https://ru-novel.ru/`.
+This will serve the frontend on `http://localhost:3000/`.
 
 ## Usage
 
-After starting both the backend and frontend services, open a web browser and go to `https://ru-novel.ru/` to start using the RU-novel application.
+After starting both the backend and frontend services, open a web browser and go to `http://localhost:3000/` to start using the RU-novel application.
 
 ## Contributing
 

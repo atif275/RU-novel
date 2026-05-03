@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useEffect, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faAlignLeft } from '@fortawesome/free-solid-svg-icons';
@@ -24,7 +25,7 @@ function Search() {
   const fetchSearchResults = async () => {
     if (searchQuery) {
       try {
-        const response = await fetch('https://api.ru-novel.ru/api/books', {
+        const response = await fetch(`${API_HOST}/api/books`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -47,7 +48,7 @@ function Search() {
   const fetchSearchResults2 = async () => {
     if (searchQuery) {
       try {
-        const response = await fetch('https://api.ru-novel.ru/api/books', {
+        const response = await fetch(`${API_HOST}/api/books`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -76,7 +77,7 @@ function Search() {
   }, [searchQuery, dispatch,fiction]);
 
   const handleGoogleSignIn = () => {
-    window.location.href = 'https://api.ru-novel.ru/auth/google';
+    window.location.href = `${API_HOST}/auth/google`;
   };
 
   // Pagination calculations

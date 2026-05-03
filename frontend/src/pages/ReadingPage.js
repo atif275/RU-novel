@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useState, useEffect } from "react";
 import { FaStar } from "react-icons/fa";
 import { useSelector } from "react-redux"; // Assuming you use Redux to manage authentication state
@@ -19,12 +20,12 @@ function Favorites() {
         const fetchFavoriteBooks = async () => {
             try {
                 // Fetch the user's data to get their favorites
-                const userResponse = await axios.get(`https://api.ru-novel.ru/api/userssss/${email}`);
+                const userResponse = await axios.get(`${API_HOST}/api/userssss/${email}`);
                 const favoriteTitles = userResponse.data.reading;
 
                 // Fetch the book data for each favorite
                 const bookRequests = favoriteTitles.map((title) =>
-                    axios.get(`https://api.ru-novel.ru/api/bookthreads/${encodeURIComponent(title)}`)
+                    axios.get(`${API_HOST}/api/bookthreads/${encodeURIComponent(title)}`)
                 );
                 const bookResponses = await Promise.all(bookRequests);
                 const books = bookResponses.map(response => response.data);
@@ -46,7 +47,7 @@ function Favorites() {
 
     const handleUnfavorite = async (bookTitle) => {
         try {
-            await axios.post(`https://api.ru-novel.ru/api/users/${email}/stopReading`, { bookTitle });
+            await axios.post(`${API_HOST}/api/users/${email}/stopReading`, { bookTitle });
             toast.success('Book removed from favorites successfully!');
             // Re-fetch favorite books after removal
             const updatedFavorites = favoriteBooks.filter(book => book.title !== bookTitle);
@@ -295,7 +296,7 @@ function Favorites() {
         <div className="flex justify-between">
             {/* Left side: Cover Image */}
             <div className="flex items-start space-x-4">
-                <img src={item.image} alt={item.title} className="w-24 h-36 object-cover" />
+                <img src={fixImageUrl(item.image)} alt={item.title} className="w-24 h-36 object-cover" />
                 <div className="flex flex-col">
                     {/* Title and Page Count */}
                     <div className="flex flex-col mb-2">

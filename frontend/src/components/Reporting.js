@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useState, useRef } from "react";
 import { useSelector } from "react-redux";
 import { notification } from "antd";
@@ -14,7 +15,7 @@ const Reporting = (props) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch("https://api.ru-novel.ru/api/report", {
+      const response = await fetch(`${API_HOST}/api/report`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

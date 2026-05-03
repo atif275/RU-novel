@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useState, useEffect } from "react";
 import { FaStar } from "react-icons/fa";
 import { useSelector } from "react-redux";
@@ -19,11 +20,11 @@ function Favorites() {
     useEffect(() => {
         const fetchFavoriteBooks = async () => {
             try {
-                const userResponse = await axios.get(`https://api.ru-novel.ru/api/userssss/${email}`);
+                const userResponse = await axios.get(`${API_HOST}/api/userssss/${email}`);
                 const favoriteTitles = userResponse.data.favorites;
 
                 const bookRequests = favoriteTitles.map((title) =>
-                    axios.get(`https://api.ru-novel.ru/api/bookthreads/${encodeURIComponent(title)}`)
+                    axios.get(`${API_HOST}/api/bookthreads/${encodeURIComponent(title)}`)
                 );
                 const bookResponses = await Promise.all(bookRequests);
                 const books = bookResponses.map(response => response.data);
@@ -49,7 +50,7 @@ function Favorites() {
 
     const handleUnfavorite = async (bookTitle) => {
         try {
-            await axios.post(`https://api.ru-novel.ru/api/users/${email}/unfavorite`, { bookTitle });
+            await axios.post(`${API_HOST}/api/users/${email}/unfavorite`, { bookTitle });
             toast.success('Book removed from favorites successfully!');
             const updatedFavorites = favoriteBooks.filter(book => book.title !== bookTitle);
             setFavoriteBooks(updatedFavorites);
@@ -343,7 +344,7 @@ function Favorites() {
                                 <div key={index} className="mb-6 border-b border-gray-300 pb-6">
                                     <div className="flex justify-between">
                                         <div className="flex items-start space-x-4">
-                                            <img src={item.image} alt={item.title} className="w-24 h-36 object-cover" />
+                                            <img src={fixImageUrl(item.image)} alt={item.title} className="w-24 h-36 object-cover" />
                                             <div className="flex flex-col">
                                                 <div className="flex flex-col mb-2">
                                                     <h3 className="text-2xl font-bold text-red-600">{item.title}</h3>

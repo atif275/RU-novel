@@ -1,6 +1,8 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from 'react-redux';
+import { LOGO_WIDE_SRC } from "../config/branding";
 import { userActions } from '../store';
 import { useNavigate } from 'react-router-dom';
 export const AdminHeader = ({ selectedComponent, breadcrumb }) => {
@@ -9,6 +11,7 @@ export const AdminHeader = ({ selectedComponent, breadcrumb }) => {
   const [supportDropdownVisible, setSupportDropdownVisible] = useState(false);
   const [sidebarVisible, setSidebarVisible] = useState(false); // State to manage sidebar visibility
   const user = useSelector((state) => state.userData.user);
+  const isAuthenticated = useSelector((state) => state.userData.isAuthenticated);
   const navigate = useNavigate();
   const toggleSidebar = () => setSidebarVisible(!sidebarVisible);
   const menuItems = [
@@ -26,12 +29,13 @@ export const AdminHeader = ({ selectedComponent, breadcrumb }) => {
     localStorage.removeItem('authtoken');
     localStorage.removeItem('userEmail');
     localStorage.removeItem('adminLogin');
+    localStorage.setItem('forceLoggedOut', '1');
 
     navigate('/');
     window.location.reload(); 
   };
   const profilePictureUrl = user.profilePicture
-  // ? `https://api.ru-novel.ru/uploads/${user.profilePicture}`
+  // ? `${API_HOST}/uploads/${user.profilePicture}`
   // : '/default-avatar.png';
 
 
@@ -130,15 +134,23 @@ export const AdminHeader = ({ selectedComponent, breadcrumb }) => {
             </a>
             <span className="text-gray-700">Hi, {user.username}</span>
             <img
-              src={profilePictureUrl}
+              src={fixImageUrl(profilePictureUrl)}
               alt={user.username}
               className="h-8 w-8 rounded-full cursor-pointer"
               onClick={toggleSidebar} // Toggle sidebar visibility on click
             />
           </div>
         </div> */}
-        <div className="p-4 flex justify-between items-center">
-            <div className="flex items-baseline space-x-2">
+        <div className="p-4 flex justify-between items-center gap-4">
+            <div className="flex items-center gap-4 min-w-0">
+              <Link to="/admin-dashboard" title="Admin dashboard home" className="shrink-0 hidden sm:block">
+                <img
+                  src={LOGO_WIDE_SRC}
+                  alt="RU Novel"
+                  className="h-8 w-auto max-w-[160px] object-contain object-left"
+                />
+              </Link>
+              <div className="flex items-baseline flex-wrap gap-x-2 gap-y-1 min-w-0">
                     <h1 className="text-lg text-gray-900 font-semibold">
                     {selectedComponent}
                 </h1>
@@ -152,25 +164,37 @@ export const AdminHeader = ({ selectedComponent, breadcrumb }) => {
                     {item}
                     </a>
                 ))}
+              </div>
             </div>
-            <div className="flex items-center space-x-4">
-            <a
-              href="/notifications"
-              className="text-blue-500 hover:text-blue-700"
-            >
-              <i className="fas fa-bell"></i>
-            </a>
-            <a href="/messages" className="text-blue-500 hover:text-blue-700">
-              <i className="fas fa-envelope"></i>
-            </a>
-            <span className="text-gray-700">Hi, {user.username}</span>
-            <img
-              src={profilePictureUrl}
-              alt={user.username}
-              className="h-8 w-8 rounded-full cursor-pointer"
-               onClick={toggleSidebar} // Toggle sidebar visibility on click
-            />
-          </div>
+            <div className="flex items-center space-x-4 shrink-0">
+              <a
+                href="/notifications"
+                className="text-blue-500 hover:text-blue-700"
+              >
+                <i className="fas fa-bell"></i>
+              </a>
+              <a href="/messages" className="text-blue-500 hover:text-blue-700">
+                <i className="fas fa-envelope"></i>
+              </a>
+              {isAuthenticated && user?.username ? (
+                <>
+                  <span className="text-gray-700">Hi, {user.username}</span>
+                  <img
+                    src={fixImageUrl(profilePictureUrl)}
+                    alt={user.username}
+                    className="h-8 w-8 rounded-full cursor-pointer"
+                    onClick={toggleSidebar}
+                  />
+                </>
+              ) : (
+                <a
+                  href="/login"
+                  className="text-blue-500 hover:text-blue-700 font-semibold"
+                >
+                  Log In
+                </a>
+              )}
+            </div>
 
           
         </div>
@@ -193,7 +217,7 @@ export const AdminHeader = ({ selectedComponent, breadcrumb }) => {
         </div>
         <div className="p-4 flex flex-col items-center">
           <img
-             src={profilePictureUrl}
+             src={fixImageUrl(profilePictureUrl)}
              alt={user.username}
             className="h-24 w-24 rounded-full mb-3"
           />

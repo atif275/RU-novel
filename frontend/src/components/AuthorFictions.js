@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useState, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import axios from 'axios';
@@ -14,7 +15,7 @@ export const AuthorFictions = () => {
     useEffect(() => {
         const fetchFictions = async () => {
             try {
-                const response = await axios.get(`https://api.ru-novel.ru/api/fictions/${user.username}`);
+                const response = await axios.get(`${API_HOST}/api/fictions/${user.username}`);
                 setFictions(response.data);
             } catch (error) {
                 // console.error('Error fetching fictions:', error);
@@ -48,7 +49,7 @@ export const AuthorFictions = () => {
                                         <img
                                             style={{ height: "160px" }}
                                             className="img-responsive"
-                                            src={book.image}
+                                            src={fixImageUrl(book.image)}
                                             alt={book.title}
                                         />
                                     </a>

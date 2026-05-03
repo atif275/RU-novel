@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useState, useEffect } from 'react';
 import { toast } from 'react-toastify'; 
 import { ToastContainer } from 'react-toastify';
@@ -13,7 +14,7 @@ export const Notes = () => {
         const fetchNotes = async () => {
             if (!currentUser) return;
             try {
-                const response = await axios.get(`https://api.ru-novel.ru/get-notes/${currentUser.username}`);
+                const response = await axios.get(`${API_HOST}/get-notes/${currentUser.username}`);
                 setNote(response.data.notes);
             } catch (error) {
                 console.error('Failed to fetch notes:', error);
@@ -28,7 +29,7 @@ export const Notes = () => {
         if (!note.trim()) return alert('Please enter some notes before saving.');
 
         try {
-            const response = await axios.post('https://api.ru-novel.ru/save-notes', {
+            const response = await axios.post(`${API_HOST}/save-notes`, {
                 username: currentUser.username,
                 notes: note
             });

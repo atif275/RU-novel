@@ -1,11 +1,12 @@
 import React from "react";
+import { LOGO_ICON_SRC } from "../config/branding";
 
 function Status() {
   return (
     <div className="bg-white h-full md:p-8">
       <img
         className="  md:ml-[15%] mt-[5%] h-64 lg:h-64"
-        src="https://firebasestorage.googleapis.com/v0/b/ru-novel-images.appspot.com/o/border-images%2Flogo3.png?alt=media&token=5992bcd8-4adb-4c8c-89db-9e40ac5b2cef"
+        src={LOGO_ICON_SRC}
       ></img>
       <div class="text-white bg-green-800 p-4 mt-[3%] md:ml-[15%] md:w-2/3 flex justify-between  rounded-md border border-green-300">
         <h1 class="text-2xl font-bold">All systems operational</h1>

@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -18,7 +19,7 @@ const NewIdea = () => {
 
   const fetchUserData = async () => {
     try {
-      const response = await fetch("https://api.ru-novel.ru/api/idea", {
+      const response = await fetch(`${API_HOST}/api/idea`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -59,7 +60,7 @@ const NewIdea = () => {
 
     if (isAuthenticated) {
       try {
-        const response = await fetch("https://api.ru-novel.ru/api/newIdea", {
+        const response = await fetch(`${API_HOST}/api/newIdea`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

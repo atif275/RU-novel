@@ -1,3 +1,4 @@
+import { fixImageUrl } from '../config';
 import React from 'react';
 import ComBox from './ComBox';
 import { formatDistanceToNow } from 'date-fns';
@@ -34,7 +35,7 @@ const CommentBox = (props) => {
               <a  className="flex items-center">
                 <img
                   className="avatar rounded-full w-10 h-10 mr-2"
-                  src={profilePictureUrl}
+                  src={fixImageUrl(profilePictureUrl)}
                   alt={props.username}
                   onError={(e) => { e.target.onerror = null; e.target.src = '/dist/img/anon.jpg'; }}
                 />

@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useState, useEffect } from 'react';
 import { FaArrowLeft, FaHome, FaPaperPlane } from "react-icons/fa";
 import { Link } from 'react-router-dom';
@@ -25,7 +26,7 @@ function AdminAccountOptionsPage() {
         if (input.trim()) {
             const fetchUsernames = async () => {
                 try {
-                    const response = await axios.get(`https://api.ru-novel.ru/api/search-users?q=${input}`);
+                    const response = await axios.get(`${API_HOST}/api/search-users?q=${input}`);
                     setUsernames(response.data);
                 } catch (error) {
                     console.error('Error fetching usernames', error);
@@ -50,7 +51,7 @@ function AdminAccountOptionsPage() {
     const handleFormSubmit = async (event, status) => {
         event.preventDefault();
         try {
-            await axios.post('https://api.ru-novel.ru/api/messages', {
+            await axios.post(`${API_HOST}/api/messages`, {
                 recipient: input,
                 subject: subject,
                 message: message,
@@ -388,7 +389,7 @@ function AdminAccountOptionsPage() {
                                 <div className="mb-4">
                                     <label className="block font-bold mb-2">Message</label>
                                     <Editor
-                                        apiKey='cezgao67zddrqy0u741tep7k5b5az37uqjv1zvg3uslu7xj3'
+                                        apiKey='x3i0gf8s4vw2unrm6h651vb6bhw16gs7upf3f1o2zpwejc69'
                                         initialValue="<p>This is the initial content of the editor</p>"
                                         init={{
                                             height: 300,
@@ -449,7 +450,7 @@ function AdminAccountOptionsPage() {
                                     <div className="mb-4">
                                         <label className="block font-bold mb-2">Message</label>
                                         <Editor
-                                            apiKey='cezgao67zddrqy0u741tep7k5b5az37uqjv1zvg3uslu7xj3'
+                                            apiKey='x3i0gf8s4vw2unrm6h651vb6bhw16gs7upf3f1o2zpwejc69'
 
                                             value={message}
                                             onEditorChange={(content) => setMessage(content)}

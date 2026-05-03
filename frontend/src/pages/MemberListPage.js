@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useState, useEffect } from "react";
 import ReactPaginate from "react-paginate";
 
@@ -9,7 +10,7 @@ function MemberListPage() {
   const itemsPerPage = 10;
 
   useEffect(() => {
-    fetch("https://api.ru-novel.ru/api/members-list")
+    fetch(`${API_HOST}/api/members-list`)
       .then((response) => response.json())
       .then((data) => {
         // Set data directly from the backend without further sorting
@@ -114,7 +115,7 @@ function MemberListPage() {
                         <div className="flex-shrink-0 w-10 h-10">
                           <img
                             className="w-full h-full "
-                            src={item.avatarURL}
+                            src={fixImageUrl(item.avatarURL)}
                             alt={item.username}
                           />
                         </div>

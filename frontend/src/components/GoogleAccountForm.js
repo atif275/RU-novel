@@ -1,9 +1,9 @@
+import API_HOST from '../config';
 import React, { useState, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { userActions } from '../store';
 import { useNavigate } from 'react-router-dom';
-import {getDownloadURL, getStorage, ref, uploadBytes} from "firebase/storage";
-import app from "../firebase";
+import { uploadImageToSupabase } from "../services/uploadService";
 
 
 const GoogleAccountForm = () => {
@@ -25,6 +25,8 @@ const GoogleAccountForm = () => {
 
   useEffect(() => {
     const { email } = getQueryParams();
+    // Remove the email query param after reading it
+    window.history.replaceState({}, document.title, window.location.pathname);
     localStorage.setItem('userEmail',email)
     setEmail(email);
   }, []);
@@ -38,7 +40,7 @@ const GoogleAccountForm = () => {
     formData.append('avatar', imageURL);
 
     try {
-      const response = await fetch('https://api.ru-novel.ru/account/externalloginconfirmation', {
+      const response = await fetch(`${API_HOST}/account/externalloginconfirmation`, {
         method: 'POST',
         body: formData,
       });
@@ -48,6 +50,7 @@ const GoogleAccountForm = () => {
         dispatch(userActions.setUser(data.user));
         dispatch(userActions.setEmail(data.user.email))
         // //console.log(data.user)
+        localStorage.removeItem('forceLoggedOut');
         localStorage.setItem('authtoken',data.user.authToken)
         localStorage.setItem('userEmail',data.user.email)
        
@@ -65,10 +68,8 @@ const GoogleAccountForm = () => {
       if(image){
         try {
           setUploading(true);
-          const storage = getStorage(app);
-          const storageRef = ref(storage, "user-profile-images/" +image.name);
-          await uploadBytes(storageRef,image);
-          const downloadURL = await getDownloadURL(storageRef);
+          const downloadURL = await uploadImageToSupabase(image, "profiles");
+          setImageURL(downloadURL);
           // //console.log(downloadURL);
           setImageURL(downloadURL);
           

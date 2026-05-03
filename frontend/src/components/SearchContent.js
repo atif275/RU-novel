@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faStarHalfAlt, faStar as faStarEmpty, faUsers, faStar, faBook, faEye, faList, faCalendar, faCaretRight } from '@fortawesome/free-solid-svg-icons';
@@ -11,7 +12,7 @@ const FictionListItem = (props) => {
 
   const fetchSearchResults3 = async () => {
     try {
-      const response = await fetch('https://api.ru-novel.ru/api/bookOne', {
+      const response = await fetch(`${API_HOST}/api/bookOne`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -58,7 +59,7 @@ const FictionListItem = (props) => {
       <figure className="w-full md:w-1/3 lg:w-1/4 flex justify-center items-center mb-4 md:mb-0">
         <Link to={`/fiction/${(props._id)}/${props.title}`} className="w-[40%] sm:w-[40%] md:w-[80%]">
           <img
-            src={props.image}
+            src={fixImageUrl(props.image)}
             alt={props.title}
             className="sm:w-[80%] md:w-full h-auto object-cover rounded"
           />

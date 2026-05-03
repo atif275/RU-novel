@@ -1,0 +1,45 @@
+{
+  "files": {
+    "/home/yazdan/usama_bot/backend/knowledge_base/RU_Novel_Complete_Website_Overview_pdf.pdf": {
+      "sha256": "938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5",
+      "doc_ids": [
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::1",
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::2",
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::3",
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::4",
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::5",
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::6",
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::7",
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::8",
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::9",
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::10",
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::11",
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::12",
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::13",
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::14",
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::15",
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::16",
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::17",
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::18",
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::19",
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::20",
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::21",
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::22",
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::23",
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::24",
+        "pdf::RU_Novel_Complete_Website_Overview_pdf.pdf::938975b7b90a1c0661b61438b448051d1aee711afaa263a9966a2d4b05960aa5::25"
+      ]
+    },
+    "/home/yazdan/usama_bot/backend/knowledge_base/RU_Novel_Frontend_Documentation_Reorganized_pdf.pdf": {
+      "sha256": "66c9dc4cbd9bf57caec1681be03f425cc1a46a12e852fae230f0158c4bd93888",
+      "doc_ids": [
+        "pdf::RU_Novel_Frontend_Documentation_Reorganized_pdf.pdf::66c9dc4cbd9bf57caec1681be03f425cc1a46a12e852fae230f0158c4bd93888::1",
+        "pdf::RU_Novel_Frontend_Documentation_Reorganized_pdf.pdf::66c9dc4cbd9bf57caec1681be03f425cc1a46a12e852fae230f0158c4bd93888::2",
+        "pdf::RU_Novel_Frontend_Documentation_Reorganized_pdf.pdf::66c9dc4cbd9bf57caec1681be03f425cc1a46a12e852fae230f0158c4bd93888::3",
+        "pdf::RU_Novel_Frontend_Documentation_Reorganized_pdf.pdf::66c9dc4cbd9bf57caec1681be03f425cc1a46a12e852fae230f0158c4bd93888::4",
+        "pdf::RU_Novel_Frontend_Documentation_Reorganized_pdf.pdf::66c9dc4cbd9bf57caec1681be03f425cc1a46a12e852fae230f0158c4bd93888::5",
+        "pdf::RU_Novel_Frontend_Documentation_Reorganized_pdf.pdf::66c9dc4cbd9bf57caec1681be03f425cc1a46a12e852fae230f0158c4bd93888::6"
+      ]
+    }
+  }
+}

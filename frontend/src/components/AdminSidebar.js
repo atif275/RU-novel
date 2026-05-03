@@ -1,6 +1,8 @@
 import React, { useState,useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { LOGO_WIDE_SRC, LOGO_ICON_SRC } from '../config/branding';
 import "./Sidebar.css"
+
 export const AdminSidebar = ({ setSelectedComponent }) => {
     const [collapsed, setCollapsed] = useState(false);
     useEffect(() => {
@@ -19,15 +21,24 @@ export const AdminSidebar = ({ setSelectedComponent }) => {
 
     return (
         <div id="sidebar-bg" className={`transition-all duration-300 ${collapsed ? 'w-16 min-w-16 max-w-16' : 'w-64 min-w-64 max-w-64'} min-h-screen bg-black text-white flex flex-col`}>
-        <div className="flex items-center p-5 justify-between" id="logo-bg">
-            {!collapsed && (
-                <div className="logo">
-                        <Link to="/admin-dashboard" title="RU Novel">
-                        <img src="https://firebasestorage.googleapis.com/v0/b/ru-novel-images.appspot.com/o/border-images%2FRU%20Novel%20%20Logo%20350x51%20.png?alt=media&token=96255b7b-f421-42a1-98e0-2ad265c31738" alt="Logo" className="mt-2" />
-                        </Link>
-                        
-                    </div>
-                )}
+        <div
+            className={`${collapsed ? 'flex flex-col items-center gap-2 py-3 px-2' : 'flex items-center justify-between p-5'}`}
+            id="logo-bg"
+        >
+                <div className="logo shrink-0">
+                    <Link to="/admin-dashboard" title="RU Novel — Admin">
+                        <img
+  src={collapsed ? LOGO_ICON_SRC : LOGO_WIDE_SRC}
+  alt="RU Novel"
+  className={
+    collapsed
+      ? 'h-20 w-14 object-contain mx-auto'
+      : 'mt-2 max-h-[80px] w-auto'
+  }
+/>
+
+                    </Link>
+                </div>
                 <div className="toggle-button">
                        <button onClick={toggleSidebar} className="flex items-center">
                           <i className={`fas ${collapsed ? 'fa-chevron-right' : 'fa-chevron-left '} text-gray-500  hover:text-blue-400 text-md`}></i>

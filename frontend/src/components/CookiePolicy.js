@@ -108,8 +108,8 @@ function CookiePolicy() {
           <div className="details_body mt-2">
             <div className="wrap">
               <p className="text-sm">
-                Preference Cookies store the User preferences detected on Royal
-                Road in the local domain such as, for example, their timezone
+                Preference Cookies store the User preferences detected on RU Novel
+                in the local domain such as, for example, their timezone
                 and region.
               </p>
             </div>

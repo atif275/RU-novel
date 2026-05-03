@@ -1,3 +1,4 @@
+import { fixImageUrl } from '../config';
 
 import React, { useState,useRef,useEffect } from "react";
 import { FaEllipsisV, FaHome, FaBookmark,FaBell,FaRegBell,FaEnvelope,FaBan } from "react-icons/fa";
@@ -372,7 +373,7 @@ function Followlist() {
                                 <div key={index} className="mb-4 border-b border-gray-300 pb-3">
                                     <div className="flex items-center justify-between">
                                         <div className="flex items-center space-x-4">
-                                            <img src={item.cover} alt={item.title} className="w-16 h-24" />
+                                            <img src={fixImageUrl(item.cover)} alt={item.title} className="w-16 h-24" />
                                             <div>
                                                 <h3 className="text-lg font-bold text-red-600">{item.title}</h3>
                                                 <p className="text-sm">Last Update:</p>

@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useState, useEffect, useRef } from "react";
 import { FiMessageCircle } from "react-icons/fi";
 import { useSelector } from 'react-redux'; // Import useSelector to get theme
@@ -112,7 +113,7 @@ function ForumsPage() {
  
   useEffect(() => {
     // Fetch Popular Threads
-    fetch("https://api.ru-novel.ru/api/popularthreads")
+    fetch(`${API_HOST}/api/popularthreads`)
       .then((response) => response.json())
       .then((data) => {
         if (data.length === 0) {
@@ -126,7 +127,7 @@ function ForumsPage() {
       );
 
     // Fetch Community Threads
-    fetch("https://api.ru-novel.ru/api/communitythreads")
+    fetch(`${API_HOST}/api/communitythreads`)
       .then((response) => response.json())
       .then((data) => {
         if (data.length === 0) {
@@ -139,7 +140,7 @@ function ForumsPage() {
         console.error("Failed to fetch community threads", error)
       );
     //fiction Thread
-    fetch("https://api.ru-novel.ru/api/fictionthreads")
+    fetch(`${API_HOST}/api/fictionthreads`)
       .then((response) => response.json())
       .then((data) => {
         if (data.length === 0) {
@@ -152,7 +153,7 @@ function ForumsPage() {
         console.error("Failed to fetch popular threads", error)
       );
     //Discussion Thread
-    fetch("https://api.ru-novel.ru/api/discussionthreads")
+    fetch(`${API_HOST}/api/discussionthreads`)
       .then((response) => response.json())
       .then((data) => {
         if (data.length === 0) {
@@ -165,7 +166,7 @@ function ForumsPage() {
         console.error("Failed to fetch popular threads", error)
       );
     //Forum Thread
-    fetch("https://api.ru-novel.ru/api/forumthreads")
+    fetch(`${API_HOST}/api/forumthreads`)
       .then((response) => response.json())
       .then((data) => {
         if (data.length === 0) {
@@ -179,7 +180,7 @@ function ForumsPage() {
       );
     //recent threads
 
-    fetch("https://api.ru-novel.ru/api/recent-threads")
+    fetch(`${API_HOST}/api/recent-threads`)
       .then((response) => response.json())
       .then((data) => {
         if (data.length === 0) {
@@ -349,7 +350,7 @@ function ForumsPage() {
                         <div className="lg:px-8 hidden md:flex items-center mt-1">
                           <img
                             className="w-8 h-8 rounded-full"
-                            src={topic.avatarUrl}
+                            src={fixImageUrl(topic.avatarUrl)}
                             alt={topic.lastPoster}
                           />
                           <div className="ml-4 text-xs">
@@ -440,7 +441,7 @@ function ForumsPage() {
                         <div className="lg:px-8 hidden md:flex items-center mt-1">
                           <img
                             className="w-8 h-8 rounded-full"
-                            src={topic.avatarUrl}
+                            src={fixImageUrl(topic.avatarUrl)}
                             alt={topic.lastPoster}
                           />
                           <div className="ml-4 text-xs">
@@ -532,7 +533,7 @@ function ForumsPage() {
                         <div className="lg:px-8 hidden md:flex items-center mt-1">
                           <img
                             className="w-8 h-8 rounded-full"
-                            src={topic.avatarUrl}
+                            src={fixImageUrl(topic.avatarUrl)}
                             alt={topic.lastPoster}
                           />
                          <div className="ml-4 text-xs">
@@ -624,7 +625,7 @@ function ForumsPage() {
                         <div className="lg:px-8 hidden md:flex items-center mt-1">
                           <img
                             className="w-8 h-8 rounded-full"
-                            src={topic.avatarUrl}
+                            src={fixImageUrl(topic.avatarUrl)}
                             alt={topic.lastPoster}
                           />
                          <div className="ml-4 text-xs">
@@ -716,7 +717,7 @@ function ForumsPage() {
                         <div className="lg:px-8 hidden md:flex items-center mt-1">
                           <img
                             className="w-8 h-8 rounded-full"
-                            src={topic.avatarUrl}
+                            src={fixImageUrl(topic.avatarUrl)}
                             alt={topic.lastPoster}
                           />
                           <div className="ml-4 text-xs">

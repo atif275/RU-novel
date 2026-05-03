@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useEffect, useState } from "react";
 import {
   FaAngleLeft,
@@ -24,7 +25,7 @@ const AdminReading = ({ chapters = [], bookTitle }) => {
       try {
         // //console.log("Fetching chapter data for chapter ID:", chapterId);
         const response = await axios.get(
-          `https://api.ru-novel.ru/api/booksss/${fictionId}/chapters/${chapterId}`
+          `${API_HOST}/api/booksss/${fictionId}/chapters/${chapterId}`
         );
         const fetchedChapterData = response.data;
 

@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useState, useEffect } from 'react';
 import { FaUser, FaTrophy } from 'react-icons/fa';
 import { toast, ToastContainer } from 'react-toastify';
@@ -18,7 +19,7 @@ const AuthorInfo = ({ authorData, authorName }) => {
     const fetchFollowStatus = async () => {
       if (email && authorName) {
         try {
-          const response = await axios.get(`https://api.ru-novel.ru/api/userssss/${email}`);
+          const response = await axios.get(`${API_HOST}/api/userssss/${email}`);
           setIsFollowing(response.data.follows.includes(authorName));
         } catch (error) {
           console.error('Error fetching follow status:', error);
@@ -37,7 +38,7 @@ const AuthorInfo = ({ authorData, authorName }) => {
     try {
       const apiEndpoint = isFollowing ? 'unfollow' : 'follow';
       const response = await axios.post(
-        `https://api.ru-novel.ru/api/user/${apiEndpoint}`,
+        `${API_HOST}/api/user/${apiEndpoint}`,
         { authorName, email },
         { withCredentials: true }
       );

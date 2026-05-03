@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useState, useEffect, useRef } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBars,faSignIn, faChevronDown, faUser, faPencil, faEnvelopeOpen, faBook, faClock, faStar, faHistory, faCogs, faSignOut } from '@fortawesome/free-solid-svg-icons';
@@ -7,6 +8,7 @@ import { Link } from 'react-router-dom';
 import { userActions } from '../store';
 import { useNavigate } from 'react-router-dom';
 import Message from "./Message";
+import { LOGO_ICON_SRC } from "../config/branding";
 
 const AdminPageHeader = () => {
   
@@ -40,7 +42,7 @@ const AdminPageHeader = () => {
     // Fetch messages when opening the messages div
     if (!messagesVisible) {
       try {
-        const response = await fetch("https://api.ru-novel.ru/api/header/messages", {
+        const response = await fetch(`${API_HOST}/api/header/messages`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -90,8 +92,10 @@ const AdminPageHeader = () => {
 
   const handleLogout = () => {
     dispatch(userActions.setLogout(false));
-    localStorage.removeItem('authtoken')
-    localStorage.removeItem('userEmail')
+    localStorage.removeItem('authtoken');
+    localStorage.removeItem('userEmail');
+    localStorage.removeItem('adminLogin');
+    localStorage.setItem('forceLoggedOut', '1');
     navigate('/');
     window.location.reload(); // This will refresh the entire page
   };
@@ -99,7 +103,7 @@ const AdminPageHeader = () => {
   
     
   const profilePictureUrl = user.profilePicture;
-    // ? `https://api.ru-novel.ru/uploads/${user.profilePicture}`
+    // ? `${API_HOST}/uploads/${user.profilePicture}`
     // : '/default-avatar.png';
 
     return (
@@ -109,7 +113,7 @@ const AdminPageHeader = () => {
             <Link to="/admin-dashboard" title="RU Novel">
               <img
                 // src="https://www.royaload.com/dist/img/logo/rr-logo-gold-white-small-min.png"
-                src="https://firebasestorage.googleapis.com/v0/b/ru-novel-images.appspot.com/o/border-images%2Flogo3.png?alt=media&token=5992bcd8-4adb-4c8c-89db-9e40ac5b2cef"
+                src={LOGO_ICON_SRC}
                 alt="RU Novel"
                 className="h-64 lg:h-64"
               />
@@ -157,7 +161,7 @@ const AdminPageHeader = () => {
                     onClick={toggleDropdown}
                   >
                     <img
-                      src={profilePictureUrl}
+                      src={fixImageUrl(profilePictureUrl)}
                       alt={user.username}
                       className="w-7 h-7 lg:w-8 lg:h-8 rounded-full mr-2"
                     />
@@ -272,7 +276,7 @@ const AdminPageHeader = () => {
                   onClick={toggleDropdown}
                 >
                   <img
-                    src={profilePictureUrl}
+                    src={fixImageUrl(profilePictureUrl)}
                     alt={user.username}
                     className="w-7 h-7 lg:w-8 lg:h-8 rounded-full mr-2"
                   />

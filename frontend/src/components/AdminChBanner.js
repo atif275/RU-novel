@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useEffect, useState } from 'react';
 import { FaBook, FaExclamationTriangle, FaStar } from "react-icons/fa";
 import axios from 'axios';
@@ -11,7 +12,7 @@ const ChBanner = (bookTitle) => {
     const fetchChapterData = async () => {
       try {
         // Fetch the book thread document by fictionId
-        const response = await axios.get(`https://api.ru-novel.ru/api/booksss/${fictionId}`);
+        const response = await axios.get(`${API_HOST}/api/booksss/${fictionId}`);
         const bookData = response.data;
 
         // Find the specific chapter within the book thread's chapters array
@@ -45,13 +46,13 @@ const ChBanner = (bookTitle) => {
   return (
     <div className='relative flex flex-col md:flex-row bg-black h-auto md:h-[180px] m-0 p-0 z-0'>
       <img
-        src={chapterData.bannerImage || 'https://www.royalroadcdn.com/public/topcovers/90655-topcover.png?time=1721748398?v=1721748398'}
+        src={fixImageUrl(chapterData.bannerImage) || 'https://www.royalroadcdn.com/public/topcovers/90655-topcover.png?time=1721748398?v=1721748398'}
         alt='Banner'
         className="absolute top-0 left-0 w-full h-full object-cover opacity-50 z-0"
       />
       <div className='hidden md:flex md:w-1/4 justify-center items-center z-10'>
         <img
-          src={chapterData.characterImage || 'https://www.royalroadcdn.com/public/covers-large/90655-worm-mage.jpg?time=1723182191'}
+          src={fixImageUrl(chapterData.characterImage) || 'https://www.royalroadcdn.com/public/covers-large/90655-worm-mage.jpg?time=1723182191'}
           alt='Character'
           className="h-[150px] w-[100px]"
         />    

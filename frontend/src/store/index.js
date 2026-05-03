@@ -52,8 +52,12 @@ const slice = createSlice({
     setIsAuthenticated(state,action){
       state.isAuthenticated=action.payload
     },
-    setLogout(state,action){
-      state.isAuthenticated=action.payload
+    setLogout(state, action) {
+      state.isAuthenticated = action.payload;
+      // Clear user-related data on logout so UI updates immediately
+      state.user = {};
+      state.email = '';
+      state.userEmail = '';
     },
     setSearchQuery(state, action) {
       state.searchQuery = action.payload;

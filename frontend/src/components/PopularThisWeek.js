@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import Slider from 'react-slick';
@@ -13,7 +14,7 @@ const PopularThisWeek = () => {
   useEffect(() => {
     const fetchBooks = async () => {
       try {
-        const response = await axios.get('https://api.ru-novel.ru/api/bookthreads');
+        const response = await axios.get(`${API_HOST}/api/bookthreads`);
         const data = response.data;
         if (data.success && Array.isArray(data.data)) {
           setBooks(data.data); // Access the array inside the data object
@@ -145,7 +146,7 @@ const PopularThisWeek = () => {
             <div className={`rounded-lg overflow-hidden h-[230px] ${sectionStyles}`}>
               {/* Set card height */}
               <img
-                src={book.image}
+                src={fixImageUrl(book.image)}
                 alt={book.title}
                 className="mx-auto my-2 object-cover" /* Center image horizontally */
                 style={{

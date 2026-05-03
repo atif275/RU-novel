@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useState, useRef } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -8,8 +9,7 @@ import {
   faEdit,
   faTrashAlt,
 } from "@fortawesome/free-solid-svg-icons";
-import { getDownloadURL, getStorage, ref, uploadBytes } from "firebase/storage";
-import app from "../firebase";
+import { uploadImageToSupabase } from "../services/uploadService";
 
 function AdContent(props) {
   const [showForm, setShowForm] = useState(false);
@@ -32,7 +32,7 @@ function AdContent(props) {
     // Validate inputs
 
     try {
-      const response = await fetch("https://api.ru-novel.ru/api/update/ads", {
+      const response = await fetch(`${API_HOST}/api/update/ads`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -65,7 +65,7 @@ function AdContent(props) {
     // Validate inputs
 
     try {
-      const response = await fetch("https://api.ru-novel.ru/api/delete/ads", {
+      const response = await fetch(`${API_HOST}/api/delete/ads`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -92,16 +92,16 @@ function AdContent(props) {
 
   const handleImageChange = async (e) => {
     const image = e.target.files[0];
+  
     if (image) {
       try {
         setUploading(true);
-        const storage = getStorage(app);
-        const storageRef = ref(storage, "user-profile-images/" + image.name);
-        await uploadBytes(storageRef, image);
-        const downloadURL = await getDownloadURL(storageRef);
+  
+        const downloadURL = await uploadImageToSupabase(image, "covers");
+  
         setImageURL(downloadURL);
       } catch (error) {
-        // //console.log(error);
+        console.error(error);
       } finally {
         setUploading(false);
       }
@@ -114,7 +114,7 @@ function AdContent(props) {
       <td className="px-4 py-2 w-1/4">{props.title}</td>
       <td className="px-4 py-2 w-1/4 ">
         <img
-          src={props.image}
+          src={fixImageUrl(props.image)}
           alt="Advertisement"
           className="h-16 w-24 object-contain"
         />

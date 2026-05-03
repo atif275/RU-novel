@@ -1,12 +1,11 @@
+import API_HOST from '../config';
 import React, { useState,useEffect,useRef } from "react";
 import { useSelector } from "react-redux";
 import { Editor } from "@tinymce/tinymce-react";
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import {getDownloadURL, getStorage, ref, uploadBytes} from "firebase/storage";
-import app from "../firebase";
 import { useNavigate } from 'react-router-dom';
-import { Tooltip } from 'react-tooltip'; // Import the correct named export
+// NOTE: Avoid `react-tooltip` here; it can trigger ResizeObserver loop errors in dev overlay.
 
 export const SubmitFiction = () => {
   const [uploading, setUploading] = useState(false);
@@ -37,14 +36,23 @@ export const SubmitFiction = () => {
   const imageRef = useRef(null);
   useEffect(() => {
     const resizeObserverErrorHandler = (e) => {
-      e.preventDefault();
+      if (e.message === 'ResizeObserver loop completed with undelivered notifications.') {
+        e.preventDefault();
+        e.stopPropagation();
+        return true;
+      }
     };
-    window.addEventListener('error', resizeObserverErrorHandler);
-  
-    return () => {
-      window.removeEventListener('error', resizeObserverErrorHandler);
-    };
+    window.addEventListener('error', resizeObserverErrorHandler, true);
+    return () => window.removeEventListener('error', resizeObserverErrorHandler, true);
   }, []);
+
+  useEffect(() => {
+    return () => {
+      if (imageURL && imageURL.startsWith('blob:')) {
+        URL.revokeObjectURL(imageURL);
+      }
+    };
+  }, [imageURL]);
 
     const handleEditorChange = (content) => setSynopsis(content);
 
@@ -135,28 +143,12 @@ const tagTooltips = {
 };
 
     async function handleImageChange(e) {
-        // //console.log("xxxxxx"+e.target.files[0]);
-        const image = e.target.files[0];
-        if(image){
-          try {
-            setUploading(true);
-            const storage = getStorage(app);
-            const storageRef = ref(storage, "uploads/" +image.name);
-            await uploadBytes(storageRef,image);
-            const downloadURL = await getDownloadURL(storageRef);
-            // //console.log(downloadURL);
-            setImageURL(downloadURL);
-            
-            
-          } catch (error) {
-            // //console.log(error);
-            
-          }finally{
-            setUploading(false);
-          }
-
-        }
-        // setImage(e.target.files[0]);
+        const selectedImage = e.target.files[0];
+        if (!selectedImage) return;
+        setUploading(true);
+        setImage(selectedImage);
+        setImageURL(URL.createObjectURL(selectedImage));
+        setUploading(false);
     };
 
     const handleGenreChange = (e) => {
@@ -202,7 +194,7 @@ const tagTooltips = {
      useEffect(() => {
       const isFormComplete = () => {
         return (
-          imageURL && // Image must be uploaded
+          image && // Image must be uploaded
           formData.title.trim() !== '' && // Title must not be empty
           synopsis.trim() !== '' && // Synopsis must not be empty
           formData.genres.length > 0 && // At least one genre must be selected
@@ -217,7 +209,7 @@ const tagTooltips = {
     
      // Function to focus on the first empty field
   const focusOnFirstEmptyField = () => {
-    if (!imageURL) {
+    if (!image) {
       imageRef.current.focus();
     } else if (formData.title.trim() === '') {
       titleRef.current.focus();
@@ -257,7 +249,7 @@ const tagTooltips = {
         submissionData.append('author', username);
         submissionData.append('synopsis', synopsis);
         submissionData.append('url', url);
-        submissionData.append('image', imageURL);
+        submissionData.append('image', image);
         submissionData.append('genres', JSON.stringify(formData.genres));
         submissionData.append('tags', JSON.stringify(formData.tags));
         submissionData.append('warnings', JSON.stringify(formData.warnings));
@@ -267,7 +259,7 @@ const tagTooltips = {
         
     
         try {
-            const response = await fetch('https://api.ru-novel.ru/api/submissions/add', {
+            const response = await fetch(`${API_HOST}/api/submissions/add`, {
                 method: 'POST',
                 body: submissionData
             });
@@ -360,8 +352,11 @@ const tagTooltips = {
                   onChange={handleImageChange}
                 />
                 <span className="text-xs text-gray-500 mt-2 block">
-                  No file chosen
+                  {image ? image.name : 'No file chosen'}
                 </span>
+                {uploading && (
+                  <span className="text-xs text-blue-600 mt-1 block">Preparing image...</span>
+                )}
                 <div className="bg-gray-100 p-2 rounded flex items-center mt-4">
                   <i className="fas fa-info-circle text-blue-500 mr-2"></i>
                   <p className="text-sm text-gray-600">
@@ -414,7 +409,7 @@ const tagTooltips = {
           <div className="md:ml-16">
             <Editor
               ref={synopsisRef}
-              apiKey="cezgao67zddrqy0u741tep7k5b5az37uqjv1zvg3uslu7xj3"
+              apiKey="x3i0gf8s4vw2unrm6h651vb6bhw16gs7upf3f1o2zpwejc69"
               initialValue="<p>This is the initial content of the editor</p>"
               init={{
                 height: 300,
@@ -449,21 +444,10 @@ const tagTooltips = {
         <span className="ml-2 text-gray-700">
           {genre}
           <i
-            className="fas fa-question-circle ml-2 text-black cursor-pointer"
-            data-tooltip-id={`${genre}-tooltip`} // Attach the Tooltip with correct id
+            className="fas fa-question-circle ml-2 text-black cursor-help"
+            title={genreTooltips[genre]}
+            aria-label={genreTooltips[genre]}
           />
-          {/* Attach Tooltip component to each genre */}
-          <Tooltip 
-            id={`${genre}-tooltip`} 
-            place="top" 
-            effect="solid"
-            style={{
-              maxWidth: "250px",  // Set max-width for the tooltip
-              whiteSpace: "normal",  // Allow content to wrap
-            }}
-          >
-            {genreTooltips[genre]}
-          </Tooltip>
         </span>
       </label>
     ))}
@@ -487,21 +471,10 @@ const tagTooltips = {
         <span className="ml-2 text-gray-700">
           {tag}
           <i
-            className="fas fa-question-circle ml-2 text-black cursor-pointer"
-            data-tooltip-id={`${tag}-tooltip`} // Attach the Tooltip with correct id
+            className="fas fa-question-circle ml-2 text-black cursor-help"
+            title={tagTooltips[tag]}
+            aria-label={tagTooltips[tag]}
           />
-          {/* Attach Tooltip component to each tag */}
-          <Tooltip 
-            id={`${tag}-tooltip`} 
-            place="top" 
-            effect="solid"
-            style={{
-              maxWidth: "250px",  // Set max-width for the tooltip
-              whiteSpace: "normal",  // Allow content to wrap
-            }}
-          >
-            {tagTooltips[tag]}
-          </Tooltip>
         </span>
       </label>
     ))}
@@ -583,7 +556,7 @@ const tagTooltips = {
           <div className="md:ml-16">
             <Editor
             ref={chapterContentRef}
-              apiKey="cezgao67zddrqy0u741tep7k5b5az37uqjv1zvg3uslu7xj3"
+              apiKey="x3i0gf8s4vw2unrm6h651vb6bhw16gs7upf3f1o2zpwejc69"
               initialValue="<p>Chapter content here...</p>"
               init={{
                 height: 300,
@@ -621,15 +594,10 @@ const tagTooltips = {
     type="submit"
     onClick={handleSubmit}
     disabled={!isFormValid}
-    data-tooltip-id="submit-tooltip" // Attach tooltip to button
+    title={!isFormValid ? 'All fields must be filled properly to enable submission.' : undefined}
   >
     Submit
   </button>
-  {!isFormValid && (
-    <Tooltip id="submit-tooltip" place="top" effect="solid">
-      All fields must be filled properly to enable submission.
-    </Tooltip>
-  )}
 </div>
       </div>
     </div>

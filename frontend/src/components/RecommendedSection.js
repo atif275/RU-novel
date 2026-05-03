@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import Slider from 'react-slick';
@@ -13,7 +14,7 @@ const RecommendedSection = () => {
   useEffect(() => {
     const fetchBooks = async () => {
       try {
-        const response = await axios.get('https://api.ru-novel.ru/api/books');
+        const response = await axios.get(`${API_HOST}/api/books`);
         setBooks(response.data);
       } catch (err) {
         console.error('Error fetching books:', err);
@@ -70,7 +71,7 @@ const RecommendedSection = () => {
           <div key={book._id}>
             <div className={`rounded-lg overflow-hidden h-[220px] ${sectionStyles}`}>
               <img
-                src={book.image}
+                src={fixImageUrl(book.image)}
                 alt={book.title}
                 className="mx-auto my-2"
                 style={{ width: '100px', height: '150px' }}

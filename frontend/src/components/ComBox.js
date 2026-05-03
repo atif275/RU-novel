@@ -1,3 +1,4 @@
+import { fixImageUrl } from '../config';
 import React from 'react';
 import { formatDistanceToNow } from 'date-fns';
 import { useNavigate } from 'react-router-dom';
@@ -40,7 +41,7 @@ const ComBox = (props) => {
             <a  className="flex items-center">
               <img
                 className="avatar rounded-full w-10 h-10 mr-2"
-                src={profilePictureUrl}
+                src={fixImageUrl(profilePictureUrl)}
                 alt="MemeGod"
                 onError={(e) => { e.target.onerror = null; e.target.src = '/dist/img/anon.jpg'; }}
               />

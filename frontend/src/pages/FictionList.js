@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useState, useEffect } from "react";
 import { FaBookmark } from "react-icons/fa";
 import { Link } from "react-router-dom";
@@ -21,13 +22,13 @@ function FictionList() {
     const fetchFollowedAuthors = async () => {
       try {
         const userResponse = await axios.get(
-          `https://api.ru-novel.ru/api/userssss/${email}`
+          `${API_HOST}/api/userssss/${email}`
         );
         const followedAuthors = userResponse.data.follows;
         setFollowedAuthors(followedAuthors);
 
         const authorProfilesPromises = followedAuthors.map((authorName) =>
-          axios.get(`https://api.ru-novel.ru/api/userssssss/${authorName}`)
+          axios.get(`${API_HOST}/api/userssssss/${authorName}`)
         );
         const profiles = await Promise.all(authorProfilesPromises);
         setAuthorProfiles(profiles.map((profile) => profile.data));
@@ -44,7 +45,7 @@ function FictionList() {
 
   const handleUnfollow = async (authorName) => {
     try {
-      await axios.post(`https://api.ru-novel.ru/api/users/${email}/unfollow`, {
+      await axios.post(`${API_HOST}/api/users/${email}/unfollow`, {
         authorName,
       });
       toast.success("Author unfollowed successfully!");

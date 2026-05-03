@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useFormik } from 'formik';
@@ -5,6 +6,7 @@ import { notification } from 'antd';
 import * as Yup from 'yup';
 import { useDispatch } from 'react-redux';
 import { userActions } from '../store'; // Import your Redux actions
+import { LOGO_WIDE_SRC } from '../config/branding';
 
 const LoginForm = () => {
   const dispatch = useDispatch();
@@ -27,7 +29,7 @@ const LoginForm = () => {
     validationSchema: validationSchema,
     onSubmit: async (values) => {
       try {
-        const response = await fetch('https://api.ru-novel.ru/api/login', {
+        const response = await fetch(`${API_HOST}/api/login`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -39,14 +41,17 @@ const LoginForm = () => {
         if (response.ok) {
           const data = await response.json();
           //console.log(data);
+          localStorage.removeItem('forceLoggedOut');
           localStorage.setItem('authtoken', data.authToken);
           localStorage.setItem('userEmail', data.email);
 
           dispatch(userActions.setEmail(data.email));
           dispatch(userActions.setUser(data));
 
-          if ((data.role === 'admin' || data.role === 'moderator') && data.status === 'active') {
-            localStorage.setItem('adminLogin', true);
+          const role = String(data.role?.type ?? data.role ?? '').toLowerCase();
+          const status = String(data.status ?? '').toLowerCase();
+          if ((role === 'admin' || role === 'moderator') && status === 'active') {
+            localStorage.setItem('adminLogin', 'true');
             navigate('/admin-dashboard');
           } else {
             navigate('/');
@@ -65,11 +70,11 @@ const LoginForm = () => {
   });
 
   const handleGoogleSignIn = () => {
-    window.location.href = 'https://api.ru-novel.ru/auth/google/callback';
+    window.location.href = `${API_HOST}/auth/google/callback`;
   };
 
   const handleFaceBookSignIn = () => {
-    window.location.href = 'https://api.ru-novel.ru/auth/facebook/callback';
+    window.location.href = `${API_HOST}/auth/facebook/callback`;
   };
   const handleSignIn = () => {
      navigate('/error')
@@ -83,9 +88,9 @@ const LoginForm = () => {
         <div className="logo-container text-center w-full max-w-[100%] mx-auto h-auto">
           <Link to="/">
             <img
-              src="https://firebasestorage.googleapis.com/v0/b/ru-novel-images.appspot.com/o/border-images%2Flogo1.png?alt=media&token=fa805337-746c-4820-8c12-18dbbd99d05a"
+              src={LOGO_WIDE_SRC}
               className="mx-auto h-auto max-h-[100px] w-[90%] object-cover"
-              alt="royal-road-logo"
+              alt="RU Novel"
             />
           </Link>
         </div>
@@ -239,7 +244,7 @@ export default LoginForm;
 //     validationSchema: validationSchema,
 //     onSubmit: async (values) => {
 //       try {
-//         const response = await fetch('https://api.ru-novel.ru/api/login', {
+//         const response = await fetch(`${API_HOST}/api/login`, {
 //           method: 'POST',
 //           headers: { 'Content-Type': 'application/json' },
 //           body: JSON.stringify({
@@ -289,10 +294,10 @@ export default LoginForm;
 //   });
 
 //   const handleGoogleSignIn = () => {
-//     window.location.href = 'https://api.ru-novel.ru/auth/google';
+//     window.location.href = `${API_HOST}/auth/google`;
 //   };
 //   const handleFaceBookSignIn = () => {
-//     window.location.href = 'https://api.ru-novel.ru/auth/facebook';
+//     window.location.href = `${API_HOST}/auth/facebook`;
 //   };
 
 //   const isFormInvalid = !formik.isValid || !formik.dirty;

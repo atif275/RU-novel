@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useState, useEffect } from "react";
 import SugContent from "./SuugestionContent";
 import { useSelector } from "react-redux";
@@ -35,7 +36,7 @@ const Commenting = () => {
 
  const fetchUserData = async () => {
     try {
-      const response = await fetch("https://api.ru-novel.ru/api/comment/box", {
+      const response = await fetch(`${API_HOST}/api/comment/box`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -60,7 +61,7 @@ const Commenting = () => {
   };
   const fetchData = async () => {
     try {
-      const response = await fetch("https://api.ru-novel.ru/api/idea", {
+      const response = await fetch(`${API_HOST}/api/idea`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -102,7 +103,7 @@ const Commenting = () => {
     
       e.preventDefault()
     try {
-      const response = await fetch("https://api.ru-novel.ru/api/comment/save", {
+      const response = await fetch(`${API_HOST}/api/comment/save`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -201,7 +202,7 @@ const Commenting = () => {
             <a className="username flex items-center" >
               <img
                 className="avatar rounded-full w-10 h-10 object-cover"
-                src={profilePictureUrl}
+                src={fixImageUrl(profilePictureUrl)}
                 alt={commentsData.username}
                 onError={(e) =>
                   (e.target.src = "/dist/img/anon.jpg")

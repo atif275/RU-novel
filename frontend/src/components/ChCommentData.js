@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useState, useEffect } from "react";
 import { Editor } from "@tinymce/tinymce-react";
 import { FaReply, FaPlusSquare } from 'react-icons/fa';
@@ -19,7 +20,7 @@ const ChCommentData = ({ bookName, chapterName }) => {
   useEffect(() => {
     const fetchComments = async () => {
       try {
-        const response = await axios.get(`https://api.ru-novel.ru/api/commentssss?book=${bookName}&chapter=${chapterName}`);
+        const response = await axios.get(`${API_HOST}/api/commentssss?book=${bookName}&chapter=${chapterName}`);
         setComments(response.data);
       } catch (error) {
         console.error('Error fetching comments:', error);
@@ -35,7 +36,7 @@ const ChCommentData = ({ bookName, chapterName }) => {
 
   const handlePost = async () => {
     try {
-      const userResponse = await axios.get(`https://api.ru-novel.ru/api/userssss/${email}`);
+      const userResponse = await axios.get(`${API_HOST}/api/userssss/${email}`);
       const { username, profilePicture } = userResponse.data;
 
       const newComment = {
@@ -49,7 +50,7 @@ const ChCommentData = ({ bookName, chapterName }) => {
         replies: [],
       };
 
-      const response = await axios.post('https://api.ru-novel.ru/api/commentsss', newComment);
+      const response = await axios.post(`${API_HOST}/api/commentsss`, newComment);
 
       setComments((prevComments) => [...prevComments, response.data]);
       setEditorContent('');
@@ -69,7 +70,7 @@ const ChCommentData = ({ bookName, chapterName }) => {
     if (!replyContent.trim()) return;
 
     try {
-      const userResponse = await axios.get(`https://api.ru-novel.ru/api/userssss/${email}`);
+      const userResponse = await axios.get(`${API_HOST}/api/userssss/${email}`);
       const { username, profilePicture } = userResponse.data;
 
       const reply = {
@@ -80,7 +81,7 @@ const ChCommentData = ({ bookName, chapterName }) => {
         repcount: 0,
       };
 
-      const response = await axios.post(`https://api.ru-novel.ru/api/comments/${selectedCommentId}/reply`, reply);
+      const response = await axios.post(`${API_HOST}/api/comments/${selectedCommentId}/reply`, reply);
 
       setComments((prevComments) =>
         prevComments.map(comment =>
@@ -101,7 +102,7 @@ const ChCommentData = ({ bookName, chapterName }) => {
 
   const handleCommentRepClick = async (commentId) => {
     try {
-      const response = await axios.post(`https://api.ru-novel.ru/api/comments/${commentId}/rep`);
+      const response = await axios.post(`${API_HOST}/api/comments/${commentId}/rep`);
       setComments((prevComments) =>
         prevComments.map(comment =>
           comment._id === commentId ? { ...comment, repcount: response.data.repcount } : comment
@@ -116,7 +117,7 @@ const ChCommentData = ({ bookName, chapterName }) => {
 
   const handleReplyRepClick = async (commentId, replyId) => {
     try {
-      const response = await axios.post(`https://api.ru-novel.ru/api/comments/${commentId}/reply/${replyId}/rep`);
+      const response = await axios.post(`${API_HOST}/api/comments/${commentId}/reply/${replyId}/rep`);
       setComments((prevComments) =>
         prevComments.map(comment =>
           comment._id === commentId
@@ -150,7 +151,7 @@ const ChCommentData = ({ bookName, chapterName }) => {
       <div className="mx-6 mt-4">
         <Editor
           key={theme} // Force re-render when the theme changes
-          apiKey="cezgao67zddrqy0u741tep7k5b5az37uqjv1zvg3uslu7xj3"
+          apiKey="x3i0gf8s4vw2unrm6h651vb6bhw16gs7upf3f1o2zpwejc69"
           value={editorContent}
           init={{
             height: 150,
@@ -223,7 +224,7 @@ const ChCommentData = ({ bookName, chapterName }) => {
                 <div className="mt-4 ml-8">
                   <Editor
                     key={theme} // Force re-render when the theme changes
-                    apiKey="cezgao67zddrqy0u741tep7k5b5az37uqjv1zvg3uslu7xj3"
+                    apiKey="x3i0gf8s4vw2unrm6h651vb6bhw16gs7upf3f1o2zpwejc69"
                     value={replyContent}
                     init={{
                       height: 150,

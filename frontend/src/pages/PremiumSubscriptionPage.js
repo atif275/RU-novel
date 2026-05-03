@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
@@ -45,7 +46,7 @@ useEffect(() => {
 const fetchSubscriptionDetails = async () => {
   try {
     ////console.log("user id = "+user._id);
-    const response = await axios.post('https://api.ru-novel.ru/api/subscriptionn', {
+    const response = await axios.post(`${API_HOST}/api/subscriptionn`, {
       username: username,
     });
 
@@ -68,7 +69,7 @@ const fetchSubscriptionDetails = async () => {
 const fetchSubscriptionDetailsAndUpdate = async () => {
   try {
     ////console.log("user id = "+user._id);
-    const response = await axios.post('https://api.ru-novel.ru/api/subscriptionn', {
+    const response = await axios.post(`${API_HOST}/api/subscriptionn`, {
       username: username,
     });
 
@@ -98,7 +99,7 @@ const handlePaymentSuccess = async (paymentId) => {
     setLoading(true);
     ////console.log("enetered handlePaymentSuccess");
     // Call backend to update the user's subscription
-    await axios.post('https://api.ru-novel.ru/api/payment-success', { paymentId });
+    await axios.post(`${API_HOST}/api/payment-success`, { paymentId });
     toast.success("Payment successful! Subscription activated.");
     setCurrentPlan(null); // Clear the plan until it's fetched again
     fetchSubscriptionDetails(); // Fetch subscription details after successful payment
@@ -117,7 +118,7 @@ const handleSubscription = async (plan) => {
     const planType = plan === "monthly" ? 'Monthly' : 'Yearly';
 
     // Make API call to backend to create payment
-    const response = await axios.post('https://api.ru-novel.ru/api/create-payment', {
+    const response = await axios.post(`${API_HOST}/api/create-payment`, {
       amount:amount,
       plan: planType,
       email:email,
@@ -195,8 +196,7 @@ const handleManagePlan = () => {
                     </h4>
                     <p className="mt-2 text-gray-400 text-sm font-bold">
                       Ad-free browsing experience for readers, with push
-                      notifications and visuals to show your support of Royal
-                      Road.
+                      notifications and visuals to show your support of RU Novel.
                     </p>
                     <div className="mt-8 p-2 bg-gray-500 text-white rounded w-full text-lg tracking-widest text-center">
                       ${monthlySubscription} / month
@@ -268,8 +268,7 @@ const handleManagePlan = () => {
                     </h4>
                     <p className="mt-2 text-gray-600 text-sm font-bold">
                       Ad-free browsing experience for readers, with push
-                      notifications and visuals to show your support of Royal
-                      Road.
+                      notifications and visuals to show your support of RU Novel.
                     </p>
                     <div className="mt-8 p-2 bg-gray-500 text-white rounded w-full text-lg tracking-widest text-center">
                       ${yearlySubscription} / year

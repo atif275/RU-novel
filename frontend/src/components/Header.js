@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useState, useEffect, useRef } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBars,faSignIn, faChevronDown, faUser, faPencil, faEnvelopeOpen, faBook, faClock, faStar, faHistory, faCogs, faSignOut } from '@fortawesome/free-solid-svg-icons';
@@ -7,6 +8,7 @@ import { Link } from 'react-router-dom';
 import { userActions } from '../store';
 import { useNavigate } from 'react-router-dom';
 import Message from "./Message";
+import { LOGO_ICON_SRC } from "../config/branding";
 
 const PageHeader = () => {
   
@@ -20,9 +22,9 @@ const PageHeader = () => {
   const theme = useSelector((state) => state.userData.theme);
   const barsClick = useSelector((state) => state.userData.barsClick);
   const user = useSelector((state) => state.userData.user);
-  
   const navigate = useNavigate();
   const isAuthenticated = useSelector((state) => state.userData.isAuthenticated);
+  const isLoggedIn = isAuthenticated && !!user?.username;
   const [dropdownVisible, setDropdownVisible] = useState(false);
 
   const toggleNavbar = () => {
@@ -40,7 +42,7 @@ const PageHeader = () => {
   //   // Fetch messages when opening the messages div
   //   if (!messagesVisible) {
   //     try {
-  //       const response = await fetch("https://api.ru-novel.ru/api/header/messages", {
+  //       const response = await fetch(`${API_HOST}/api/header/messages`, {
   //         method: "POST",
   //         headers: {
   //           "Content-Type": "application/json",
@@ -71,7 +73,7 @@ const PageHeader = () => {
        
 
     try {
-      const response = await fetch("https://api.ru-novel.ru/api/header/messages", {
+      const response = await fetch(`${API_HOST}/api/header/messages`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -169,8 +171,10 @@ const PageHeader = () => {
 
   const handleLogout = () => {
     dispatch(userActions.setLogout(false));
-    localStorage.removeItem('authtoken')
-    localStorage.removeItem('userEmail')
+    localStorage.removeItem('authtoken');
+    localStorage.removeItem('userEmail');
+    localStorage.removeItem('adminLogin');
+    localStorage.setItem('forceLoggedOut', '1');
     navigate('/');
     window.location.reload(); // This will refresh the entire page
   };
@@ -178,7 +182,7 @@ const PageHeader = () => {
   
     
   const profilePictureUrl = user.profilePicture;
-    // ? `https://api.ru-novel.ru/uploads/${user.profilePicture}`
+    // ? `${API_HOST}/uploads/${user.profilePicture}`
     // : '/default-avatar.png';
 
     return (
@@ -188,7 +192,7 @@ const PageHeader = () => {
             <Link to="/" title="RU Novel">
               <img
                 // src="https://www.royaload.com/dist/img/logo/rr-logo-gold-white-small-min.png"
-                src="https://firebasestorage.googleapis.com/v0/b/ru-novel-images.appspot.com/o/border-images%2Flogo3.png?alt=media&token=5992bcd8-4adb-4c8c-89db-9e40ac5b2cef"
+                src={LOGO_ICON_SRC}
                 alt="RU Novel"
                 className="sm:h-64 sm:lg:h-64  h-[170px] w-[170px]"
               />
@@ -215,7 +219,7 @@ const PageHeader = () => {
                   <FontAwesomeIcon icon={faBell} className="mr-2 text-[18px] lg:text-[20px] mt-4 lg:mt-5" />
                 </Link>
               </li>
-              {isAuthenticated ? (
+              {isLoggedIn ? (
                 <>
                <li className="relative block mt-5" ref={messagedownRef} >
                   <button
@@ -241,7 +245,7 @@ const PageHeader = () => {
                     onClick={toggleDropdown}
                   >
                     <img
-                      src={profilePictureUrl}
+                      src={fixImageUrl(profilePictureUrl)}
                       alt={user.username}
                       className="w-7 h-7 lg:w-8 lg:h-8 rounded-full mr-2"
                     />

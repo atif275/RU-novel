@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useFormik } from 'formik';
@@ -8,6 +9,7 @@ import { useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { userActions } from '../store';
 import AccessDenied from './Error';
+import { LOGO_WIDE_SRC } from '../config/branding';
 
 const SignupPage = () => {
   const navigate = useNavigate();
@@ -41,7 +43,7 @@ const SignupPage = () => {
     },
     validationSchema: validationSchema,
     onSubmit: async (values) => {
-      const response = await fetch("https://api.ru-novel.ru/api/createUser", {
+      const response = await fetch(`${API_HOST}/api/createUser`, {
         method: "POST",
         headers: {
           'Content-Type': 'application/json',
@@ -73,16 +75,16 @@ const SignupPage = () => {
   };
 
   const handleGoogleSignIn = () => {
-    window.location.href = 'https://api.ru-novel.ru/auth/google/callback';
+    window.location.href = `${API_HOST}/auth/google/callback`;
   };
   // const handleGoogleSignIn = () => {
-  //   // window.location.href = 'https://api.ru-novel.ru/auth/google';
-  //   window.open('https://api.ru-novel.ru/auth/google', "_self");
+  //   // window.location.href = `${API_HOST}/auth/google`;
+  //   window.open(`${API_HOST}/auth/google`, "_self");
 
   // };
 
   const handleFaceBookSignIn = () => {
-    window.location.href = 'https://api.ru-novel.ru/auth/facebook/callback';
+    window.location.href = `${API_HOST}/auth/facebook/callback`;
   };
   const handleMicroSignIn = () => {
     navigate('/error')
@@ -97,9 +99,9 @@ const SignupPage = () => {
         <div className="logo-container text-center w-full max-w-[100%] mx-auto h-auto">
           <Link to="/">
             <img
-              src="https://firebasestorage.googleapis.com/v0/b/ru-novel-images.appspot.com/o/border-images%2Flogo1.png?alt=media&token=fa805337-746c-4820-8c12-18dbbd99d05a"
+              src={LOGO_WIDE_SRC}
               className="mx-auto h-auto max-h-[100px] w-[90%] object-cover"
-              alt="royal-road-logo"
+              alt="RU Novel"
             />
           </Link>
         </div>
@@ -326,7 +328,7 @@ export default SignupPage;
 //     validationSchema: validationSchema,
 //     onSubmit: async (values) => {
       
-//       const response = await fetch("https://api.ru-novel.ru/api/createUser", {
+//       const response = await fetch(`${API_HOST}/api/createUser`, {
 //         method: "POST",
 //         headers: {
 //           'Content-Type': 'application/json'
@@ -365,11 +367,11 @@ export default SignupPage;
 //   };
 
 //   const handleGoogleSignIn = () => {
-//     window.location.href = 'https://api.ru-novel.ru/auth/google';
+//     window.location.href = `${API_HOST}/auth/google`;
 //   };
 //   const isFormInvalid = !formik.isValid || !formik.dirty;
 //   const handleFaceBookSignIn = () => {
-//     window.location.href = 'https://api.ru-novel.ru/auth/facebook';
+//     window.location.href = `${API_HOST}/auth/facebook`;
 //   };
 
    

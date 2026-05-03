@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useState, useEffect } from "react";
 import ReactPaginate from "react-paginate";
 import { FaBook, FaSearch, FaSort } from "react-icons/fa";
@@ -15,7 +16,7 @@ const Chapters = ({ bookId, bookTitle }) => {
   useEffect(() => {
     const fetchChapters = async () => {
       try {
-        const response = await axios.get(`https://api.ru-novel.ru/api/booksss/${bookId}`);
+        const response = await axios.get(`${API_HOST}/api/booksss/${bookId}`);
         const bookData = response.data;
 
         const chaptersWithFormattedDates = bookData.chapters.map((chapter) => ({

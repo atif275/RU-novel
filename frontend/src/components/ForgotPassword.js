@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -26,7 +27,7 @@ const ForgotPassword = () => {
     validationSchema: validationSchema,
     onSubmit: async (values) => {
       try {
-        const response = await fetch('https://api.ru-novel.ru/api/forgot-password', {
+        const response = await fetch(`${API_HOST}/api/forgot-password`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

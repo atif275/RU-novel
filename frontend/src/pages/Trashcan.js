@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 
 // import React, { useState } from "react";
 // import { FaArrowLeft, FaHome, FaPaperPlane } from "react-icons/fa";
@@ -302,7 +303,7 @@ function Trashcan() {
         if (!currentUser) return;
 
         try {
-            const response = await axios.get(`https://api.ru-novel.ru/api/messages/trashcan/${currentUser.username}`, {
+            const response = await axios.get(`${API_HOST}/api/messages/trashcan/${currentUser.username}`, {
                 params: {
                     status: 'sent',
                     sender: currentUser.username  // Assuming you have the username in the currentUser object
@@ -331,7 +332,7 @@ function Trashcan() {
 
     const handleMoveTo = async (subject, newStatus) => {
         try {
-            const response = await axios.put(`https://api.ru-novel.ru/api/messages/status`, { subject, status: newStatus });
+            const response = await axios.put(`${API_HOST}/api/messages/status`, { subject, status: newStatus });
             alert(response.data.message); // Alerting the user about the operation status
             fetchMessages(); // Refresh the list of messages
         } catch (error) {
@@ -342,7 +343,7 @@ function Trashcan() {
 
     const handleDelete = async (subject) => {
         try {
-            await axios.delete(`https://api.ru-novel.ru/api/messages/${subject}`);
+            await axios.delete(`${API_HOST}/api/messages/${subject}`);
             fetchMessages(); // Refresh the list of messages
             alert('Message deleted successfully!');
         } catch (error) {

@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useState, useEffect } from 'react';
 import ReviewSection from '../components/ReviewCard2';
 import axios from 'axios';
@@ -15,12 +16,12 @@ function ReviewsList() {
     const fetchUserAndReviews = async () => {
       try {
         // Fetch the username based on the email
-        const userResponse = await axios.get(`https://api.ru-novel.ru/api/userssss/${email}`);
+        const userResponse = await axios.get(`${API_HOST}/api/userssss/${email}`);
         const { username } = userResponse.data;
         setUsername(username);
 
         // Fetch the reviews by the username
-        const reviewsResponse = await axios.get(`https://api.ru-novel.ru/api/reviews/usersss/${username}`);
+        const reviewsResponse = await axios.get(`${API_HOST}/api/reviews/usersss/${username}`);
         setReviews(reviewsResponse.data);
       } catch (error) {
         console.error('Error fetching user data and reviews:', error);

@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useState, useEffect } from "react";
 
 import { FaArrowLeft, FaHome, FaPaperPlane, FaEnvelope } from "react-icons/fa";
@@ -6,8 +7,7 @@ import { Editor } from "@tinymce/tinymce-react";
 import { useSelector } from "react-redux";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage"; // Firebase functions
-import app from "../firebase"; // Import your Firebase configuration
+import { uploadImageToSupabase } from "../services/uploadService"; // Import your Firebase configuration
 import { Link } from 'react-router-dom';
 
 
@@ -45,7 +45,7 @@ function AdminProfileInfoPage() {
     const fetchUserData = async () => {
       try {
         const response = await fetch(
-          `https://api.ru-novel.ru/api/userss/${email}`
+          `${API_HOST}/api/userss/${email}`
         );
         const userData = await response.json();
         setFormData({
@@ -77,7 +77,7 @@ function AdminProfileInfoPage() {
     try {
       const updatedData = { ...formData, profilePicture: imageURL };
       const response = await fetch(
-        `https://api.ru-novel.ru/api/users/${email}`,
+        `${API_HOST}/api/users/${email}`,
         {
           method: "POST",
           headers: {
@@ -106,10 +106,7 @@ function AdminProfileInfoPage() {
     if (image) {
       try {
         setUploading(true);
-        const storage = getStorage(app);
-        const storageRef = ref(storage, "user-profile-images/" + image.name);
-        await uploadBytes(storageRef, image);
-        const downloadURL = await getDownloadURL(storageRef);
+        const downloadURL = await uploadImageToSupabase(image, "profiles");
         //console.log(downloadURL);
         setImageURL(downloadURL);
       } catch (error) {
@@ -487,7 +484,7 @@ h-[1400px] sm:h-auto
                             <div className="flex-grow  " style={{ flex: "3" }}>
                               <div className=" pl-2 w-full flex items-center">
                                 <img
-                                  src={imageURL}
+                                  src={fixImageUrl(imageURL)}
                                   className="w-24 h-24  mr-2"
                                   alt="alttt"
                                 ></img>

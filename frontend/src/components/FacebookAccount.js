@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useState, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { userActions } from '../store';
@@ -20,6 +21,8 @@ const FacebookAccountForm = () => {
 
   useEffect(() => {
     const { email } = getQueryParams();
+    // Remove the email query param after reading it
+    window.history.replaceState({}, document.title, window.location.pathname);
     setEmail(email);
   }, []);
 
@@ -33,7 +36,7 @@ const FacebookAccountForm = () => {
     
 
     try {
-      const response = await fetch('https://api.ru-novel.ru/account/externalloginconfirmation', {
+      const response = await fetch(`${API_HOST}/account/externalloginconfirmation`, {
         method: 'POST',
         body: formData,
       });

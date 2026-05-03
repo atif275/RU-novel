@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { toast } from 'react-toastify'; 
@@ -23,7 +24,7 @@ export const AdminManageBorders = () => {
 
     const fetchBorders = async () => {
         try {
-            const response = await axios.get(`https://api.ru-novel.ru/api/borders?tag=${activeTab.toLowerCase()}`);
+            const response = await axios.get(`${API_HOST}/api/borders?tag=${activeTab.toLowerCase()}`);
             setBorders(response.data);
         } catch (error) {
             // console.error('Error fetching borders:', error);
@@ -57,7 +58,7 @@ export const AdminManageBorders = () => {
 
     const handleAddBorder = async () => {
         try {
-            const response = await axios.post('https://api.ru-novel.ru/api/add-border', {
+            const response = await axios.post(`${API_HOST}/api/add-border`, {
                 ...newBorder,
                 tag: activeTab.toLowerCase(),
             });
@@ -79,7 +80,7 @@ export const AdminManageBorders = () => {
         if (idsToDelete.length > 0 && window.confirm("Are you sure you want to delete selected borders?")) {
             try {
                 await Promise.all(idsToDelete.map(async (id) => {
-                    await axios.delete(`https://api.ru-novel.ru/api/delete-border/${id}`);
+                    await axios.delete(`${API_HOST}/api/delete-border/${id}`);
                 }));
     
                 toast.success('Selected borders deleted successfully');
@@ -162,7 +163,7 @@ export const AdminManageBorders = () => {
                                     </td>
                                     <td className="px-6 py-4">{border.name}</td>
                                     <td className="px-6 py-4">
-                                        <img src={border.imageUrl} alt={border.name} className="h-16 w-22" />
+                                        <img src={fixImageUrl(border.imageUrl)} alt={border.name} className="h-16 w-22" />
                                     </td>
                                     <td className="px-6 py-4">{border.link}</td>
                                     <td className="px-6 py-4">{border.tag}</td>

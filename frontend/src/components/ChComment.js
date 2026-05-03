@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useState } from "react";
 import { formatDistanceToNow } from "date-fns";
 import { useNavigate } from "react-router-dom";
@@ -9,7 +10,7 @@ import { Editor } from "@tinymce/tinymce-react";
 const ChComment = (props) => {
   const img = props.profilePicture; // This will now correctly reference the passed prop
   const profilePictureUrl = img
-    // ? `https://api.ru-novel.ru/uploads/${img}`
+    // ? `${API_HOST}/uploads/${img}`
     // : '/default-avatar.png'; 
 
   const formattedTime = formatDistanceToNow(new Date(props.time), { addSuffix: true });
@@ -52,7 +53,7 @@ const ChComment = (props) => {
             <a className="username flex items-center" href="/profile/68759">
               <img
                 className="avatar rounded-full w-[40px] h-[40px] md:w-[50px] md:h-[50px] object-cover"
-                src={profilePictureUrl}
+                src={fixImageUrl(profilePictureUrl)}
                 alt={props.username}
                 onError={(e) =>
                   (e.target.src = "/dist/img/anon.jpg")
@@ -94,7 +95,7 @@ const ChComment = (props) => {
           {showReplyEditor && (
             <div className="mt-4">
               <Editor
-                apiKey="cezgao67zddrqy0u741tep7k5b5az37uqjv1zvg3uslu7xj3" // Replace with your TinyMCE API key
+                apiKey="x3i0gf8s4vw2unrm6h651vb6bhw16gs7upf3f1o2zpwejc69" // Replace with your TinyMCE API key
                 value={replyContent}
                 init={{
                   height: 150,

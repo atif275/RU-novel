@@ -228,7 +228,7 @@ function Terms() {
       </p>
       <ol className="roman-list ml-8 mt-2">
         <li>
-          RU-Novel respects the copyrights of its users and any other person. If you believe that your copyrights are abused on the Services, please send us a written notification in accordance with the provisions specified at: <a href="https://ru-novel.ru/dmca" className="text-blue-500">https://ru-novel.ru/dmca</a>. RU-Novel will act in accordance with RU-Novel’s DMCA Notice with regard to any content that is alleged to infringe the copyright of any third party.
+          RU-Novel respects the copyrights of its users and any other person. If you believe that your copyrights are abused on the Services, please send us a written notification in accordance with the provisions specified at: <a href="http://localhost:3000/dmca" className="text-blue-500">http://localhost:3000/dmca</a>. RU-Novel will act in accordance with RU-Novel’s DMCA Notice with regard to any content that is alleged to infringe the copyright of any third party.
         </li>
         <li>
           RU-Novel may report any content and share user identifiable information, if RU-Novel believes, in its sole discretion, that such content is illegal or abusive or may violate any third party rights.
@@ -240,7 +240,7 @@ function Terms() {
       </p>
       <ol className="roman-list ml-8 mt-2">
         <li>
-          If you find that specific content posted to the Services by another user, including a comment, is abusive, contains inappropriate or objectionable content or is otherwise in violation of these Terms, we strongly encourage you to immediately report such content to us [via our built-in reporting features or] by sending a support ticket <a href="https://ru-novel.ru/support/ticket" className="text-blue-500">https://ru-novel.ru/support/ticket</a>. In your email, please state the reasons for your concern and provide a link to the content in question.
+          If you find that specific content posted to the Services by another user, including a comment, is abusive, contains inappropriate or objectionable content or is otherwise in violation of these Terms, we strongly encourage you to immediately report such content to us [via our built-in reporting features or] by sending a support ticket <a href="http://localhost:3000/support/ticket" className="text-blue-500">http://localhost:3000/support/ticket</a>. In your email, please state the reasons for your concern and provide a link to the content in question.
         </li>
         <li>
           Upon receiving such a report of a possible violation, we investigate the matter within a reasonable time following such report and take such action as we determine to be appropriate, including if we so determine, removing the inappropriate content and terminating access to the services for any user who posted the objectionable content.
@@ -255,7 +255,7 @@ function Terms() {
           RU-Novel offers parts of its Services free of charge.
         </li>
         <li>
-          RU-Novel also offers fee-based plans for readers and authors. You may use them subject to purchasing one of the Service’s plans, as listed in RU-Novel’s website at: <a href="https://ru-novel.ru/premium" className="text-blue-500">https://ru-novel.ru/premium</a>. From time to time, we may change the Services fees, upon reasonable prior notice that we will post on the Services or send you by email.
+          RU-Novel also offers fee-based plans for readers and authors. You may use them subject to purchasing one of the Service’s plans, as listed in RU-Novel’s website at: <a href="http://localhost:3000/premium" className="text-blue-500">http://localhost:3000/premium</a>. From time to time, we may change the Services fees, upon reasonable prior notice that we will post on the Services or send you by email.
         </li>
         <li>
           You may pay the fees by using the methods of payments as available, published and updated from time to time on the Services. We currently use PayPal as a third-party payment provider to process payments. PayPal is a third-party service provided by PayPal Holdings, Inc. and is subject to the PayPal User Agreement. If you are located in Israel, the relevant PayPal User Agreement can be found <a href="https://www.paypal.com/il/webapps/mpp/ua/useragreement-full" className="text-blue-500">here</a>; if you are located in the UK, the relevant PayPal User Agreement can be found <a href="https://www.paypal.com/uk/webapps/mpp/ua/useragreement-full" className="text-blue-500">here</a>; if you are located in the USA, the relevant PayPal User Agreement can be found <a href="https://www.paypal.com/us/webapps/mpp/ua/useragreement-full" className="text-blue-500">here</a>, and if you are located elsewhere in the world the relevant PayPal User Agreement for such country or region will apply to your relationship with PayPal.

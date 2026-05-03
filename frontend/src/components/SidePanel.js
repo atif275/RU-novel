@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useState, useEffect } from 'react';
 import { FaEyeSlash, FaHeart, FaBookmark, FaClock, FaStar } from 'react-icons/fa';
 import { useSelector } from 'react-redux';
@@ -33,7 +34,7 @@ const SidePanel = ({ authorName, bookName }) => {
       try {
         setRating(0); // Reset the rating when switching books
 
-        const response = await axios.get(`https://api.ru-novel.ru/api/userssss/${email}`);
+        const response = await axios.get(`${API_HOST}/api/userssss/${email}`);
         const { favorites, follows, readLater, notInterested } = response.data;
 
         setIsFavorite(favorites.includes(bookName));
@@ -41,7 +42,7 @@ const SidePanel = ({ authorName, bookName }) => {
         setIsReadLater(readLater.includes(bookName));
         setIsNotInterested(notInterested.includes(bookName));
 
-        const ratingResponse = await axios.get(`https://api.ru-novel.ru/api/book/${bookName}/getrate`, {
+        const ratingResponse = await axios.get(`${API_HOST}/api/book/${bookName}/getrate`, {
           params: { email },
         });
         if (ratingResponse.data.rating !== null) {
@@ -72,7 +73,7 @@ const SidePanel = ({ authorName, bookName }) => {
     try {
       toast.dismiss(toastId); // Dismiss previous toasts with the same ID
 
-      const response = await axios.post(`https://api.ru-novel.ru/api/book/${bookName}/rate`, {
+      const response = await axios.post(`${API_HOST}/api/book/${bookName}/rate`, {
         rating: newRating,
         email,
       });
@@ -93,7 +94,7 @@ const SidePanel = ({ authorName, bookName }) => {
       return;
     }
     try {
-      const response = await axios.post(`https://api.ru-novel.ru/api/user/favorite`, { bookName, email }, { withCredentials: true });
+      const response = await axios.post(`${API_HOST}/api/user/favorite`, { bookName, email }, { withCredentials: true });
 
       if (response.status === 200) {
         setIsFavorite(!isFavorite);
@@ -114,7 +115,7 @@ const SidePanel = ({ authorName, bookName }) => {
     }
     try {
       const apiEndpoint = isFollowing ? 'unfollow' : 'follow';
-      const response = await axios.post(`https://api.ru-novel.ru/api/user/${apiEndpoint}`, { authorName, email }, { withCredentials: true });
+      const response = await axios.post(`${API_HOST}/api/user/${apiEndpoint}`, { authorName, email }, { withCredentials: true });
 
       if (response.status === 200) {
         setIsFollowing(!isFollowing);
@@ -135,7 +136,7 @@ const SidePanel = ({ authorName, bookName }) => {
     }
     try {
       const apiEndpoint = isReadLater ? 'removereader' : 'readlater';
-      const response = await axios.post(`https://api.ru-novel.ru/api/user/${apiEndpoint}`, { bookName, email }, { withCredentials: true });
+      const response = await axios.post(`${API_HOST}/api/user/${apiEndpoint}`, { bookName, email }, { withCredentials: true });
 
       if (response.status === 200) {
         setIsReadLater(!isReadLater);
@@ -156,7 +157,7 @@ const SidePanel = ({ authorName, bookName }) => {
     }
     try {
       const apiEndpoint = isNotInterested ? 'removeNotInterested' : 'notinterested';
-      const response = await axios.post(`https://api.ru-novel.ru/api/user/${apiEndpoint}`, { bookName, email }, { withCredentials: true });
+      const response = await axios.post(`${API_HOST}/api/user/${apiEndpoint}`, { bookName, email }, { withCredentials: true });
 
       if (response.status === 200) {
         setIsNotInterested(!isNotInterested);

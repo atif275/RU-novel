@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useState, useEffect, useRef } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -8,8 +9,7 @@ import {
   faEdit,
   faTrashAlt,
 } from "@fortawesome/free-solid-svg-icons";
-import { getDownloadURL, getStorage, ref, uploadBytes } from "firebase/storage";
-import app from "../firebase";
+import { uploadImageToSupabase } from "../services/uploadService";
 import AdContent from "./AdContent";
 
 export const  AdminTransaction = () => {
@@ -30,7 +30,7 @@ export const  AdminTransaction = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch('https://api.ru-novel.ru/api/advertisment', {
+      const response = await fetch(`${API_HOST}/api/advertisment`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -56,16 +56,15 @@ export const  AdminTransaction = () => {
 
   const handleImageChange = async (e) => {
     const image = e.target.files[0];
+  
     if (image) {
       try {
         setUploading(true);
-        const storage = getStorage(app);
-        const storageRef = ref(storage, "user-profile-images/" + image.name);
-        await uploadBytes(storageRef, image);
-        const downloadURL = await getDownloadURL(storageRef);
+  
+        const downloadURL = await uploadImageToSupabase(image, "transactions");
         setImageURL(downloadURL);
       } catch (error) {
-        // //console.log(error);
+        // console.log(error);
       } finally {
         setUploading(false);
       }
@@ -75,7 +74,7 @@ export const  AdminTransaction = () => {
   // Fetch advertisements from the server
   const fetchAds = async () => {
     try {
-      const response = await fetch('https://api.ru-novel.ru/api/ads');
+      const response = await fetch(`${API_HOST}/api/ads`);
       if (response.ok) {
         const data = await response.json();
         setAds(data.ads); // Assuming the response has an 'ads' key

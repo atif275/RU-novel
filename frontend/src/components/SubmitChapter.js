@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useState } from "react";
 import { useSelector } from "react-redux";
 import { Editor } from "@tinymce/tinymce-react";
@@ -50,7 +51,7 @@ export const SubmitChapter = () => {
     };
 
     try {
-      const response = await fetch('https://api.ru-novel.ru/api/chapters/add', {
+      const response = await fetch(`${API_HOST}/api/chapters/add`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -107,7 +108,7 @@ export const SubmitChapter = () => {
           </label>
           <div className="md:ml-16">
             <Editor
-              apiKey="cezgao67zddrqy0u741tep7k5b5az37uqjv1zvg3uslu7xj3"
+              apiKey="x3i0gf8s4vw2unrm6h651vb6bhw16gs7upf3f1o2zpwejc69"
               initialValue="<p>Chapter content here...</p>"
               init={{
                 height: 300,

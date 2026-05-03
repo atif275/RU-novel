@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useState, useEffect } from 'react';
 import { Editor } from '@tinymce/tinymce-react';
 import { FaStar } from 'react-icons/fa';
@@ -23,7 +24,7 @@ const ReviewForm = ({ bookName, onReviewAdded }) => {
   useEffect(() => {
     const fetchUserData = async () => {
       try {
-        const response = await axios.get('https://api.ru-novel.ru/api/current-user', { withCredentials: true });
+        const response = await axios.get(`${API_HOST}/api/current-user`, { withCredentials: true });
         setUserData(response.data);
       } catch (error) {
         console.error('Error fetching user data:', error);
@@ -35,7 +36,7 @@ const ReviewForm = ({ bookName, onReviewAdded }) => {
   useEffect(() => {
     const fetchUserData = async () => {
       try {
-        const response = await axios.get(`https://api.ru-novel.ru/api/userssss/${email}`);
+        const response = await axios.get(`${API_HOST}/api/userssss/${email}`);
         setUserData(response.data);
       } catch (error) {
         console.error('Error fetching user data:', error);
@@ -85,10 +86,10 @@ const ReviewForm = ({ bookName, onReviewAdded }) => {
     };
 
     try {
-      const response = await axios.post('https://api.ru-novel.ru/api/reviews', reviewData);
+      const response = await axios.post(`${API_HOST}/api/reviews`, reviewData);
       setSuccessMessage('Review successfully saved!');
 
-      const ratingUpdateUrl = `https://api.ru-novel.ru/api/book/${encodeURIComponent(bookName)}/update-ratings`;
+      const ratingUpdateUrl = `${API_HOST}/api/book/${encodeURIComponent(bookName)}/update-ratings`;
       const ratingParams = {
         overall: overallScore,
         style: advancedReview ? styleScore : overallScore,
@@ -207,7 +208,7 @@ const ReviewForm = ({ bookName, onReviewAdded }) => {
           <div className="w-3/4 p-3">
             <Editor
               key={theme} // Add key prop to force re-render when theme changes
-              apiKey="cezgao67zddrqy0u741tep7k5b5az37uqjv1zvg3uslu7xj3"
+              apiKey="x3i0gf8s4vw2unrm6h651vb6bhw16gs7upf3f1o2zpwejc69"
               value={content}
               init={{
                 height: 200,

@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useState, useEffect } from "react";
 import { formatDistanceToNow } from "date-fns";
 import { useNavigate } from "react-router-dom";
@@ -24,7 +25,7 @@ const SugContent = (props) => {
   const checkFollowStatus = async () => {
     try {
       const response = await fetch(
-        "https://api.ru-novel.ru/api/comments/followlist",
+        `${API_HOST}/api/comments/followlist`,
         {
           method: "POST",
           headers: {
@@ -75,7 +76,7 @@ const SugContent = (props) => {
     e.preventDefault();
     try {
       const response = await fetch(
-        "https://api.ru-novel.ru/api/comments/follow",
+        `${API_HOST}/api/comments/follow`,
         {
           method: "POST",
           headers: {
@@ -125,7 +126,7 @@ const SugContent = (props) => {
             <a className="username flex items-center">
               <img
                 className="avatar rounded-full w-10 h-10 object-cover"
-                src={profilePictureUrl}
+                src={fixImageUrl(profilePictureUrl)}
                 alt={props.username}
                 onError={(e) => (e.target.src = "/dist/img/anon.jpg")}
               />

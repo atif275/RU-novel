@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+PyYAML
+pymongo
+requests
+chromadb
+llama-index
+llama-index-vector-stores-chroma
+pypdf
+groq

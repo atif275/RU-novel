@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useState, useEffect } from 'react';
 import { useSelector } from 'react-redux'; // To access the logged-in user's data
 import { toast, ToastContainer } from 'react-toastify';
@@ -35,12 +36,12 @@ export const AuthorDashboard= ({ onNewFiction }) =>  {
       const fetchUserAndReviews = async () => {
         try {
           // Fetch the username based on the email
-          const userResponse = await axios.get(`https://api.ru-novel.ru/api/userssss/${email}`);
+          const userResponse = await axios.get(`${API_HOST}/api/userssss/${email}`);
           const { username } = userResponse.data;
           setUsername(username);
   
           // Fetch the reviews by the username
-          const reviewsResponse = await axios.get(`https://api.ru-novel.ru/api/reviews/usersss/${username}`);
+          const reviewsResponse = await axios.get(`${API_HOST}/api/reviews/usersss/${username}`);
           setReviews(reviewsResponse.data);
         } catch (error) {
           console.error('Error fetching user data and reviews:', error);
@@ -49,12 +50,12 @@ export const AuthorDashboard= ({ onNewFiction }) =>  {
       const fetchUserAndComments = async () => {
         try {
           // Fetch the username based on the email
-          const userResponse = await axios.get(`https://api.ru-novel.ru/api/userssss/${email}`);
+          const userResponse = await axios.get(`${API_HOST}/api/userssss/${email}`);
           const { username } = userResponse.data;
           setUsername(username);
   
           // Fetch the comments by the username
-          const commentsResponse = await axios.get(`https://api.ru-novel.ru/api/commentss/usersss/${username}`);
+          const commentsResponse = await axios.get(`${API_HOST}/api/commentss/usersss/${username}`);
           setComments(commentsResponse.data);
         } catch (error) {
           console.error('Error fetching user data and comments:', error);
@@ -75,7 +76,7 @@ export const AuthorDashboard= ({ onNewFiction }) =>  {
       
         try {
           // Fetch the user data based on the logged-in email
-          const userResponse = await axios.get(`https://api.ru-novel.ru/api/userssss/${email}`);
+          const userResponse = await axios.get(`${API_HOST}/api/userssss/${email}`);
           const { username, profilePicture } = userResponse.data;
       
           // Construct the reply object with all necessary data
@@ -88,7 +89,7 @@ export const AuthorDashboard= ({ onNewFiction }) =>  {
           };
       
           // Post the reply to the server
-          const response = await axios.post(`https://api.ru-novel.ru/api/comments/${commentId}/reply`, reply);
+          const response = await axios.post(`${API_HOST}/api/comments/${commentId}/reply`, reply);
       
           // Update the comments state with the new reply
           setComments((prevComments) =>
@@ -114,7 +115,7 @@ export const AuthorDashboard= ({ onNewFiction }) =>  {
       // Function to handle adding +Rep to a comment
       const handleAddRepToComment = async (commentId) => {
         try {
-          const response = await axios.post(`https://api.ru-novel.ru/api/comments/${commentId}/rep`);
+          const response = await axios.post(`${API_HOST}/api/comments/${commentId}/rep`);
           // Update the rep count of the comment
           setComments((prevComments) =>
             prevComments.map((comment) =>
@@ -131,7 +132,7 @@ export const AuthorDashboard= ({ onNewFiction }) =>  {
       // Function to handle adding +Rep to a reply
       const handleAddRepToReply = async (commentId, replyId) => {
         try {
-          const response = await axios.post(`https://api.ru-novel.ru/api/comments/${commentId}/reply/${replyId}/rep`);
+          const response = await axios.post(`${API_HOST}/api/comments/${commentId}/reply/${replyId}/rep`);
           // Update the rep count of the reply
           setComments((prevComments) =>
             prevComments.map((comment) =>
@@ -168,7 +169,7 @@ export const AuthorDashboard= ({ onNewFiction }) =>  {
 
     const fetchDashboardData = async (username) => {
         try {
-            const response = await fetch(`https://api.ru-novel.ru/api/author-dashboard/${username}`);
+            const response = await fetch(`${API_HOST}/api/author-dashboard/${username}`);
             const data = await response.json();
             if (response.ok) {
                 setDashboardData({

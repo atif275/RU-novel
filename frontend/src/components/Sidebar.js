@@ -68,9 +68,9 @@ export const Sidebar = ({ setSelectedComponent }) => {
                             <div className="logo">
                                 <Link to="/" title="RU - Novel">
                                     <img
-                                        src="https://www.royalroad.com/dist/img/logo/rr-logo-smallcaps-flat-white-min.png"
+                                        src="/logo1.png"
                                         alt="Logo"
-                                        className="h-8"
+                                        className="h-20"
                                     />
                                 </Link>
                             </div>

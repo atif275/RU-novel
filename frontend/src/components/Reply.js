@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useState, useEffect, useRef } from "react";
 import SugContent from "./SuugestionContent";
 import { useSelector, useDispatch } from "react-redux";
@@ -27,7 +28,7 @@ const Reply = () => {
 
   const fetchData = async () => {
     try {
-      const response = await fetch("https://api.ru-novel.ru/api/idea", {
+      const response = await fetch(`${API_HOST}/api/idea`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -57,7 +58,7 @@ const Reply = () => {
   const handleSubmission = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch("https://api.ru-novel.ru/api/reply", {
+      const response = await fetch(`${API_HOST}/api/reply`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -111,7 +112,7 @@ const Reply = () => {
               <a className={`flex items-center ${theme === 'dark' ? 'text-blue-600' : ''}`}>
                 <img
                   className="avatar w-8 h-8 rounded-full mr-2"
-                  src={profilePictureUrl}
+                  src={fixImageUrl(profilePictureUrl)}
                   alt="MemeGod"
                   onLoad={(e) => (e.target.dataset.loaded = 1)}
                   onError={(e) => { e.target.onerror = null; e.target.src = '/dist/img/anon.jpg'; }}

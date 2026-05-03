@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { userActions } from '../store';
@@ -32,7 +33,7 @@ const SignUPCon = () => {
     formData.append('avatar', imageURL);
 
     try {
-      const response = await fetch('https://api.ru-novel.ru/account/externalloginconfirmation', {
+      const response = await fetch(`${API_HOST}/account/externalloginconfirmation`, {
         method: 'POST',
         body: formData,
       });
@@ -42,6 +43,7 @@ const SignUPCon = () => {
         dispatch(userActions.setUser(data.user));
         dispatch(userActions.setEmail(data.user.email))
         // //console.log(data.user)
+        localStorage.removeItem('forceLoggedOut');
         localStorage.setItem('authtoken',data.user.authToken)
         localStorage.setItem('userEmail',data.user.email)
        

@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useState, useEffect } from 'react';
 import ChCommentData from '../components/ChCommentData2';
 import axios from 'axios';
@@ -20,12 +21,12 @@ const [activeTab, setActiveTab] = useState("compose");
     const fetchUserAndComments = async () => {
       try {
         // Fetch the username based on the email
-        const userResponse = await axios.get(`https://api.ru-novel.ru/api/userssss/${email}`);
+        const userResponse = await axios.get(`${API_HOST}/api/userssss/${email}`);
         const { username } = userResponse.data;
         setUsername(username);
 
         // Fetch the comments by the username
-        const commentsResponse = await axios.get(`https://api.ru-novel.ru/api/commentss/usersss/${username}`);
+        const commentsResponse = await axios.get(`${API_HOST}/api/commentss/usersss/${username}`);
         setComments(commentsResponse.data);
       } catch (error) {
         console.error('Error fetching user data and comments:', error);
@@ -42,7 +43,7 @@ const [activeTab, setActiveTab] = useState("compose");
   
     try {
       // Fetch the user data based on the logged-in email
-      const userResponse = await axios.get(`https://api.ru-novel.ru/api/userssss/${email}`);
+      const userResponse = await axios.get(`${API_HOST}/api/userssss/${email}`);
       const { username, profilePicture } = userResponse.data;
   
       // Construct the reply object with all necessary data
@@ -55,7 +56,7 @@ const [activeTab, setActiveTab] = useState("compose");
       };
   
       // Post the reply to the server
-      const response = await axios.post(`https://api.ru-novel.ru/api/comments/${commentId}/reply`, reply);
+      const response = await axios.post(`${API_HOST}/api/comments/${commentId}/reply`, reply);
   
       // Update the comments state with the new reply
       setComments((prevComments) =>
@@ -81,7 +82,7 @@ const [activeTab, setActiveTab] = useState("compose");
   // Function to handle adding +Rep to a comment
   const handleAddRepToComment = async (commentId) => {
     try {
-      const response = await axios.post(`https://api.ru-novel.ru/api/comments/${commentId}/rep`);
+      const response = await axios.post(`${API_HOST}/api/comments/${commentId}/rep`);
       // Update the rep count of the comment
       setComments((prevComments) =>
         prevComments.map((comment) =>
@@ -98,7 +99,7 @@ const [activeTab, setActiveTab] = useState("compose");
   // Function to handle adding +Rep to a reply
   const handleAddRepToReply = async (commentId, replyId) => {
     try {
-      const response = await axios.post(`https://api.ru-novel.ru/api/comments/${commentId}/reply/${replyId}/rep`);
+      const response = await axios.post(`${API_HOST}/api/comments/${commentId}/reply/${replyId}/rep`);
       // Update the rep count of the reply
       setComments((prevComments) =>
         prevComments.map((comment) =>

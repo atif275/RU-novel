@@ -1,9 +1,15 @@
+import API_HOST from '../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { toast } from 'react-toastify';  // Make sure to import react-toastify
 import { ToastContainer } from 'react-toastify';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
+import {
+  AVATAR_DEFAULT_ADMIN_FEMALE,
+  AVATAR_DEFAULT_ADMIN_MALE,
+  AVATAR_DEFAULT_MODERATOR,
+} from '../config/branding';
 
 export const AdminManageEmployees = () => {
     const [activeTab, setActiveTab] = useState('Moderator');
@@ -36,7 +42,7 @@ const [newUser, setNewUser] = useState({
 
     const fetchUsers = async () => {
         try {
-            const response = await axios.get(`https://api.ru-novel.ru/api/users?role=${activeTab.toLowerCase()}`);
+            const response = await axios.get(`${API_HOST}/api/users?role=${activeTab.toLowerCase()}`);
             setUsers(response.data);
         } catch (error) {
             // console.error('Error fetching users:', error);
@@ -50,7 +56,7 @@ const [newUser, setNewUser] = useState({
     };
     const handleBlock = async (user) => {
         try {
-            await axios.post(`https://api.ru-novel.ru/api/block-users`, { email: user.email });
+            await axios.post(`${API_HOST}/api/block-users`, { email: user.email });
             toast.success('User blocked successfully');
             setEditUser((prevUser) => ({ ...prevUser, status: 'blocked' }));
             fetchUsers(); // Refresh the users list after blocking
@@ -62,7 +68,7 @@ const [newUser, setNewUser] = useState({
     
     const handleUnblock = async (user) => {
         try {
-            await axios.post(`https://api.ru-novel.ru/api/unblock-users`, { email: user.email });
+            await axios.post(`${API_HOST}/api/unblock-users`, { email: user.email });
             toast.success('User unblocked successfully');
             setEditUser((prevUser) => ({ ...prevUser, status: 'active' }));
             fetchUsers(); // Refresh the users list after unblocking
@@ -94,11 +100,12 @@ const [newUser, setNewUser] = useState({
         // Determine the profile image URL based on the role and gender
         let profileImageUrl = "";
         if (newUser.role === 'admin') {
-            profileImageUrl = newUser.gender === 'male'
-                ? "https://firebasestorage.googleapis.com/v0/b/ru-novel-images.appspot.com/o/user-profile-images%2Fadmin.png?alt=media&token=765cd03d-0937-45ae-bd77-6cab739a9dbe"
-                : "https://firebasestorage.googleapis.com/v0/b/ru-novel-images.appspot.com/o/user-profile-images%2FfemaleAdmin.png?alt=media&token=3dded7a5-ac37-439e-9b9c-598b25b7a7d3";
+            profileImageUrl =
+                newUser.gender === 'male'
+                    ? AVATAR_DEFAULT_ADMIN_MALE
+                    : AVATAR_DEFAULT_ADMIN_FEMALE;
         } else if (newUser.role === 'moderator') {
-            profileImageUrl = "https://firebasestorage.googleapis.com/v0/b/ru-novel-images.appspot.com/o/user-profile-images%2Fmoderator.jpg?alt=media&token=5395dd43-bf48-485b-b139-068be199046c";
+            profileImageUrl = AVATAR_DEFAULT_MODERATOR;
         }
 
         // Add the profileImage field to newUser
@@ -108,7 +115,7 @@ const [newUser, setNewUser] = useState({
         };
     
         try {
-            const response = await axios.post('https://api.ru-novel.ru/api/add-users', userData);
+            const response = await axios.post(`${API_HOST}/api/add-users`, userData);
             if (response.status === 201) {
                 toast.success(`${newUser.role.charAt(0).toUpperCase() + newUser.role.slice(1)} added successfully`);
                 fetchUsers(); // Refresh the user list
@@ -144,7 +151,7 @@ const [newUser, setNewUser] = useState({
     const allChecked = Object.values(selectedIds).filter(Boolean).length > 0;
 
     const deleteItems = async (ids, type) => {
-        const url = 'https://api.ru-novel.ru/api/delete-users';
+        const url = `${API_HOST}/api/delete-users`;
         const payloadKey = 'userIds'; // Define the key for user IDs
         if (!ids.length) return; 
         await fetch(url, {
@@ -217,7 +224,7 @@ const [newUser, setNewUser] = useState({
     
         if (window.confirm("Are you sure you want to update this user's details?")) {
             try {
-                const response = await axios.put(`https://api.ru-novel.ru/api/update-userinfo/${editUser._id}`, editUser);
+                const response = await axios.put(`${API_HOST}/api/update-userinfo/${editUser._id}`, editUser);
                 if (response.status === 200) {
                     toast.success('User updated successfully');
                     fetchUsers();

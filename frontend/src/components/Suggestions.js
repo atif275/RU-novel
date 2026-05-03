@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useState, useEffect, useRef } from "react";
 import SugContent from "./SuugestionContent";
 import { useSelector, useDispatch } from "react-redux";
@@ -22,7 +23,7 @@ const Suggestions = () => {
   // Fetch comments and handle pagination
   const fetchComments = async () => {
     try {
-      const response = await fetch("https://api.ru-novel.ru/api/load/comments");
+      const response = await fetch(`${API_HOST}/api/load/comments`);
       if (response.ok) {
         const data = await response.json();
         dispatch(userActions.setCommentsArray(data));
@@ -38,7 +39,7 @@ const Suggestions = () => {
       navigate("/login");
     } 
     try {
-      const response = await fetch("https://api.ru-novel.ru/api/top");
+      const response = await fetch(`${API_HOST}/api/top`);
       if (response.ok) {
         const data = await response.json();
         
@@ -66,7 +67,7 @@ const Suggestions = () => {
   const fetcho = async (e) => {
          e.preventDefault()
     try {
-      const response = await fetch("https://api.ru-novel.ru/api/load/search", {
+      const response = await fetch(`${API_HOST}/api/load/search`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

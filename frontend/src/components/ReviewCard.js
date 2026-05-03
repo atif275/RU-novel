@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useState, useEffect } from 'react';
 import { FaStar, FaThumbsUp, FaThumbsDown, FaQuoteLeft } from 'react-icons/fa';
 import axios from 'axios';
@@ -17,7 +18,7 @@ const ReviewSection = ({ bookName }) => {
   useEffect(() => {
     const fetchReviews = async () => {
       try {
-        const response = await axios.get(`https://api.ru-novel.ru/api/reviews?bookName=${encodeURIComponent(bookName)}`);
+        const response = await axios.get(`${API_HOST}/api/reviews?bookName=${encodeURIComponent(bookName)}`);
         const sortedReviews = sortReviews(response.data, sortBy);
         setReviews(sortedReviews);
         setPageCount(Math.ceil(sortedReviews.length / itemsPerPage));
@@ -55,7 +56,7 @@ const ReviewSection = ({ bookName }) => {
     if (voteStatus[reviewId]) return;
 
     try {
-      await axios.post(`https://api.ru-novel.ru/api/reviews/${reviewId}/${type}`);
+      await axios.post(`${API_HOST}/api/reviews/${reviewId}/${type}`);
       setVoteStatus((prev) => ({
         ...prev,
         [reviewId]: type,

@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { formatDistanceToNow } from 'date-fns';
@@ -9,7 +10,7 @@ function Message({ messages, noMessages }) {
   // Fetch profile pictures for each sender
   const fetchDataForSender = async (sender) => {
     try {
-      const response = await fetch('https://api.ru-novel.ru/api/token1', {
+      const response = await fetch(`${API_HOST}/api/token1`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username: sender }),

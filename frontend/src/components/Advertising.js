@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useState, useEffect, useRef } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -8,8 +9,7 @@ import {
   faEdit,
   faTrashAlt,
 } from "@fortawesome/free-solid-svg-icons";
-import { getDownloadURL, getStorage, ref, uploadBytes } from "firebase/storage";
-import app from "../firebase";
+import { uploadImageToSupabase } from "../services/uploadService";
 import AdContent from "./AdContent";
 
 export const Advertising = () => {
@@ -17,55 +17,75 @@ export const Advertising = () => {
   const [imageURL, setImageURL] = useState("");
   const [uploading, setUploading] = useState(false);
   const [ads, setAds] = useState([]); // State for advertisements
+  const [submitError, setSubmitError] = useState("");
   const inputRef = useRef();
 
   const handleShowForm = () => {
     setShowForm(!showForm);
+    setSubmitError("");
   };
 
   const closeForm = () => {
     setShowForm(false);
+    setSubmitError("");
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitError("");
+
+    const title = inputRef.current?.value?.trim() ?? "";
+    if (!title) {
+      setSubmitError("Title is required.");
+      return;
+    }
+    if (!imageURL) {
+      setSubmitError(
+        "Advertisement image is required. Choose a file and wait until you see “Image uploaded.”"
+      );
+      return;
+    }
     try {
-      const response = await fetch('https://api.ru-novel.ru/api/advertisment', {
+      const response = await fetch(`${API_HOST}/api/advertisment`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          title: inputRef.current.value,
+          title,
           image: imageURL,
         }),
       });
 
       if (response.ok) {
-        const data = await response.json();
-        // //console.log(data);
+        await response.json();
         fetchAds(); // Refresh the advertisements list
+        closeForm();
       } else {
         const errorData = await response.json();
-        // console.error('Error submitting form:', errorData.message);
+        setSubmitError(errorData?.message || "Failed to create advertisement.");
       }
     } catch (error) {
-      // console.error('Error submitting form:', error);
+      setSubmitError("Network error while creating advertisement.");
     }
   };
 
   const handleImageChange = async (e) => {
     const image = e.target.files[0];
+  
     if (image) {
       try {
         setUploading(true);
-        const storage = getStorage(app);
-        const storageRef = ref(storage, "user-profile-images/" + image.name);
-        await uploadBytes(storageRef, image);
-        const downloadURL = await getDownloadURL(storageRef);
+        setSubmitError("");
+        setImageURL("");
+  
+        const downloadURL = await uploadImageToSupabase(image, "compaigns");
+  
         setImageURL(downloadURL);
       } catch (error) {
-        // //console.log(error);
+        console.error("Upload error:", error);
+        setImageURL("");
+        setSubmitError(error?.message || "Image upload failed.");
       } finally {
         setUploading(false);
       }
@@ -75,7 +95,7 @@ export const Advertising = () => {
   // Fetch advertisements from the server
   const fetchAds = async () => {
     try {
-      const response = await fetch('https://api.ru-novel.ru/api/ads');
+      const response = await fetch(`${API_HOST}/api/ads`);
       if (response.ok) {
         const data = await response.json();
         setAds(data.ads); // Assuming the response has an 'ads' key
@@ -90,7 +110,7 @@ export const Advertising = () => {
   // Fetch advertisements on component mount
   useEffect(() => {
     fetchAds();
-  }, [ads]);
+  }, []);
 
   return (
     <div className="flex-grow p-4 bg-gray-200">
@@ -184,6 +204,15 @@ export const Advertising = () => {
                 name="avatar"
                 onChange={handleImageChange}
               />
+              {uploading && (
+                <div className="text-sm text-gray-600">Uploading image…</div>
+              )}
+              {!!imageURL && !uploading && (
+                <div className="text-sm text-green-700">Image uploaded.</div>
+              )}
+              {!!submitError && (
+                <div className="text-sm text-red-600">{submitError}</div>
+              )}
             </div>
             <div className="flex justify-end space-x-4 mt-4">
               <button
@@ -195,6 +224,7 @@ export const Advertising = () => {
               <button
                 className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
                 onClick={handleSubmit}
+                disabled={uploading}
               >
                 Add
               </button>

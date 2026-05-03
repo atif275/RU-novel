@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useState, useEffect } from "react";
 import { FaHome } from "react-icons/fa";
 import { toast } from 'react-toastify';
@@ -35,7 +36,7 @@ function Borderwardrobe() {
     useEffect(() => {
         const fetchBorders = async () => {
             try {
-                const { data } = await axios.get('https://api.ru-novel.ru/api/level/borders', {
+                const { data } = await axios.get(`${API_HOST}/api/level/borders`, {
                     params: {
                         tag: 'level',
                         fictionCount: fictionCounts // Assuming the desired number of borders based on a specific condition
@@ -56,7 +57,7 @@ function Borderwardrobe() {
 
     const fetchPremiumBorders = async () => {
         try {
-            const { data } = await axios.get('https://api.ru-novel.ru/api/premium/borders', {
+            const { data } = await axios.get(`${API_HOST}/api/premium/borders`, {
                 params: {
                     tag: 'premium' // Fetch only premium borders
                 }
@@ -80,7 +81,7 @@ function Borderwardrobe() {
 
     const changeBorder = async (newBorder) => {
         try {
-            const response = await axios.put(`https://api.ru-novel.ru/update-border/${currentUser.username}`, {
+            const response = await axios.put(`${API_HOST}/update-border/${currentUser.username}`, {
                 newBorder: newBorder.imageUrl
             });
 
@@ -385,7 +386,7 @@ function Borderwardrobe() {
                                 <div className="relative flex justify-center items-center">
                                     {/* Background Image (Avatar) */}
                                     <img
-                                        src={currentUser.profilePicture}
+                                        src={fixImageUrl(currentUser.profilePicture)}
                                         alt="Avatar"
                                         className="w-[75px] h-[75px] object-cover rounded-full"
                                     />
@@ -393,7 +394,7 @@ function Borderwardrobe() {
                                     {/* Overlay Image (Border) */}
                                     {currentUser.profilePictureBorder && currentUser.profilePictureBorder !== "" && (
                                         <img
-                                            src={currentUser.profilePictureBorder}
+                                            src={fixImageUrl(currentUser.profilePictureBorder)}
                                             alt="Border"
                                             className="absolute w-50 h-40"  // Adjust width and height to fit perfectly around the avatar
                                             style={{ top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }} // Center the border image
@@ -409,7 +410,7 @@ function Borderwardrobe() {
                                         <div className=" relative flex justify-center items-center">
                                             {/* Background Image (Avatar) */}
                                             <img
-                                                src={currentUser.profilePicture}
+                                                src={fixImageUrl(currentUser.profilePicture)}
                                                 alt="Avatar"
                                                 className="w-[37px] h-[37px] object-cover rounded-full"
                                             />
@@ -417,7 +418,7 @@ function Borderwardrobe() {
                                             {/* Overlay Image (Border) */}
                                             {currentUser.profilePictureBorder && currentUser.profilePictureBorder !== "" && (
                                                 <img
-                                                    src={currentUser.profilePictureBorder}
+                                                    src={fixImageUrl(currentUser.profilePictureBorder)}
                                                     alt="Border"
                                                     className="absolute w-25 h-20"  // Adjust width and height to fit perfectly around the avatar
                                                     style={{ top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }} // Center the border image
@@ -439,12 +440,12 @@ function Borderwardrobe() {
                                         {borders.map((border, index) => (
                                             <div key={index} className="cursor-pointer hover:bg-blue-500 relative flex justify-center items-center bg-blue-200 p-4" onClick={() => changeBorder(border)}>
                                                 <img
-                                                    src={currentUser.profilePicture}
+                                                    src={fixImageUrl(currentUser.profilePicture)}
                                                     alt="Avatar"
                                                     className="w-[37px] h-[37px] object-cover rounded-full"
                                                 />
                                                 <img
-                                                    src={border.imageUrl}
+                                                    src={fixImageUrl(border.imageUrl)}
                                                     alt={border.name}
                                                     className="absolute w-25 h-20"
                                                     style={{ top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }}
@@ -472,12 +473,12 @@ function Borderwardrobe() {
                                                 }}
                                             >
                                                 <img
-                                                    src={currentUser.profilePicture}
+                                                    src={fixImageUrl(currentUser.profilePicture)}
                                                     alt="Avatar"
                                                     className="w-[37px] h-[37px] object-cover rounded-full"
                                                 />
                                                 <img
-                                                    src={border.imageUrl}
+                                                    src={fixImageUrl(border.imageUrl)}
                                                     alt={border.name}
                                                     className="absolute w-25 h-20"
                                                     style={{ top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }}

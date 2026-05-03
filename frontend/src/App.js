@@ -1,3 +1,4 @@
+import API_HOST from './config';
 import React, { useState, useEffect } from 'react';
 
 import { useDispatch } from "react-redux";
@@ -101,6 +102,7 @@ import SecPage from "./pages/SecurityPage";
 import NotifyPage from "./pages/NotifyPage";
 import ContactStaffPage from "./pages/ContactStaffPage";
 import ReportBug from "./components/ReportBug";
+import Chatbot from "./components/Chatbot";
 import ReportBugPage from "./pages/ReportBugPage";
 import SlowLoadPage from "./pages/SlowLoadPage";
 import ReportAddPage from "./pages/ReportAddPage";
@@ -149,60 +151,84 @@ import FictionList from './pages/FictionList';
 
 
 function App() {
-  const resizeObserverErrHandler = (e) => {
-    if (e.message === 'ResizeObserver loop completed with undelivered notifications.') {
-      e.stopImmediatePropagation();
-    }
-  };
-  
-  window.addEventListener('error', resizeObserverErrHandler);
+  useEffect(() => {
+    const resizeObserverErrHandler = (e) => {
+      if (e.message === 'ResizeObserver loop completed with undelivered notifications.') {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        return true;
+      }
+    };
+    window.addEventListener('error', resizeObserverErrHandler, true);
+    return () => window.removeEventListener('error', resizeObserverErrHandler, true);
+  }, []);
   // //console.log("App component rendered");
   const theme = useSelector(state => state.userData.theme);
-  const isAdmin=localStorage.getItem('adminLogin');
+  const authedUser = useSelector(state => state.userData.user);
+  const isAuthenticated = useSelector(state => state.userData.isAuthenticated);
   const user = localStorage.getItem('userEmail');
-  const dispatch=useDispatch()
+  const dispatch = useDispatch();
+  const [authBootstrapped, setAuthBootstrapped] = useState(false);
+
+  const userRole = String(authedUser?.role?.type ?? authedUser?.role ?? '').toLowerCase();
+  const userStatus = String(authedUser?.status ?? '').toLowerCase();
+
+  const isAdmin =
+    isAuthenticated &&
+    (userRole === 'admin' || userRole === 'moderator') &&
+    (userStatus === 'active' || userStatus === '');
   
   const backgroundStyle = theme === 'dark'
     ? `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://cdn.vox-cdn.com/thumbor/kjcG6uGRVOuM9gwUdERF5vGvZdc=/0x0:1920x1080/1820x1213/filters:focal(804x128:1110x434):format(webp)/cdn.vox-cdn.com/uploads/chorus_image/image/70383739/S8_KeyArt.0.jpg')`
     : `url('https://cdn.vox-cdn.com/thumbor/kjcG6uGRVOuM9gwUdERF5vGvZdc=/0x0:1920x1080/1820x1213/filters:focal(804x128:1110x434):format(webp)/cdn.vox-cdn.com/uploads/chorus_image/image/70383739/S8_KeyArt.0.jpg')`;
 
-    const fetchData = async () => {
-      const email = localStorage.getItem('userEmail');
-      // //console.log('Fetching with email:', email);
-    
-      try {
-        const response = await fetch('https://api.ru-novel.ru/api/token', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            email:email,
-          }),
-        });
-    
-        // //console.log('Response:', response);
-    
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-    
-        const data = await response.json();
-        // //console.log('Data:', data);
-        // //console.log(data.user)
-        dispatch(userActions.setEmail(data.user.email));
-        dispatch(userActions.setUser(data.user));
-       
-      } catch (error) {
-        console.error('Error logging in', error);
+  const fetchData = async (email) => {
+    if (!email) return;
+  
+    try {
+      const response = await fetch(`${API_HOST}/api/token`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+  
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
       }
-    };
-    useEffect(()=>{
-       const userEmail = localStorage.getItem("userEmail");
-       if(userEmail){
-        fetchData()
-       }
-       
-      
-    })  
+  
+      const data = await response.json();
+      dispatch(userActions.setEmail(data.user.email));
+      dispatch(userActions.setUser(data.user));
+    } catch (error) {
+      console.error('Error initializing user session', error);
+    }
+  };
+
+  useEffect(() => {
+    const userEmail = localStorage.getItem('userEmail');
+    const token = localStorage.getItem('authtoken');
+    const forceLoggedOut = localStorage.getItem('forceLoggedOut') === '1';
+
+    if (forceLoggedOut) {
+      // Explicitly ensure Redux auth state is reset when user chose to log out
+      dispatch(userActions.setIsAuthenticated(false));
+      dispatch(userActions.setUser({}));
+      setAuthBootstrapped(true);
+      return;
+    }
+
+    // Only auto-login when we have BOTH a token and an email
+    if (userEmail && token) {
+      dispatch(userActions.setIsAuthenticated(true));
+      Promise.resolve(fetchData(userEmail)).finally(() => setAuthBootstrapped(true));
+      return;
+    }
+
+    // No valid persisted auth; make sure Redux reflects logged-out state
+    dispatch(userActions.setIsAuthenticated(false));
+    dispatch(userActions.setUser({}));
+    setAuthBootstrapped(true);
+  }, [dispatch]);
 
   return (
     <div
@@ -1159,7 +1185,13 @@ function App() {
         
             <Route
                 path="/admin-dashboard"
-                element={isAdmin ? <AdminDashboardPage /> : <Navigate to="/login" />}
+                element={
+                  !authBootstrapped
+                    ? null
+                    : isAdmin
+                    ? <AdminDashboardPage />
+                    : <Navigate to="/login" replace />
+                }
             />
       
        
@@ -1456,8 +1488,7 @@ function App() {
 
         {/* // ---------------------------------------------------------------------------SABHEEE Routes ends----------------------------------------------------- */}
 
-
-
+        <Chatbot />
       </BrowserRouter>
     </div>
   );

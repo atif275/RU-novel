@@ -58,7 +58,7 @@ exports.forgotPassword = async (req, res) => {
     // user.resetPasswordExpires = resetTokenExpiry;
     // await user.save();
 
-    // const resetURL = https://ru-novel.ru/reset-password/${token};
+    // const resetURL = http://localhost:3000/reset-password/${token};
     // await sendResetEmail(email, resetURL);
    if(!user.password){
     return res.status(404).json({ message: 'No user found with this email address.' });
@@ -812,7 +812,7 @@ exports.updateUser = async (req, res) => {
   }
 };
 const generateUTMLink = (tag) => {
-  const baseUrl = "https://ru-novel.ru"; // Replace with your actual base URL
+  const baseUrl = "http://localhost:3000"; // Replace with your actual base URL
   let link = `${baseUrl}?utm_source=${tag.utm_source}&utm_medium=${tag.utm_medium}`;
 
   if (tag.utm_campaign) link += `&utm_campaign=${tag.utm_campaign}`;
@@ -921,8 +921,8 @@ exports.createPayment = async (req, res) => {
           }
       },
       comment: `${subscriptionType} subscription for ${username}`,
-      successUrl: `https://ru-novel.ru/payment-success`, // Redirect URL after successful payment
-      failUrl: `https://ru-novel.ru/payment-failure`, // Redirect URL after failed payment
+      successUrl: `http://localhost:3000/payment-success`, // Redirect URL after successful payment
+      failUrl: `http://localhost:3000/payment-failure`, // Redirect URL after failed payment
   };
 
   try {

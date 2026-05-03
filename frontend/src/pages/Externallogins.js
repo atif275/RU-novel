@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useState,useEffect } from "react";
 import { FaExternalLinkAlt } from "react-icons/fa";
 import { useSelector, useDispatch } from "react-redux";
@@ -111,7 +112,7 @@ function Externallogins() {
   // Handle unlink action
   const handleUnlink = async (provider) => {
     try {
-      await axios.put(`https://api.ru-novel.ru/api/unlink-${provider}`, {
+      await axios.put(`${API_HOST}/api/unlink-${provider}`, {
         userId: currentUser._id,
       });
       toast.success(`${provider} account unlinked successfully.`);
@@ -138,13 +139,13 @@ function Externallogins() {
   // When the user clicks the link button for Google
   const handleGoogleSignIn = () => {
     const userId = currentUser._id; // Get the _id from the user
-    window.location.href = `https://api.ru-novel.ru/auth/google/link?userId=${userId}`;
+    window.location.href = `${API_HOST}/auth/google/link?userId=${userId}`;
   };
 
   // When the user clicks the link button for Facebook
   const handleFacebookSignIn = () => {
     const userId = currentUser._id; // Get the _id from the user
-    window.location.href = `https://api.ru-novel.ru/auth/facebook/link?userId=${userId}`;
+    window.location.href = `${API_HOST}/auth/facebook/link?userId=${userId}`;
   };
 
 

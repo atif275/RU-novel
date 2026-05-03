@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
@@ -12,7 +13,7 @@ function Tickets() {
 
   const fetchUserData = async () => {
     try {
-      const response = await fetch("https://api.ru-novel.ru/api/find/ticket", {
+      const response = await fetch(`${API_HOST}/api/find/ticket`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -1,0 +1,61 @@
+app:
+  name: "${APP_NAME:RU Novel Chatbot Backend}"
+  host: "${APP_HOST:0.0.0.0}"
+  port: "${APP_PORT:8000}"
+  debug: "${APP_DEBUG:true}"
+
+mongo:
+  uri: "${MONGO_URI:}"
+  db_name: "${MONGO_DB_NAME:test}"
+  collection_name: "${MONGO_COLLECTION_NAME:bookthreads}"
+  include_approved_submissions: "${INCLUDE_APPROVED_SUBMISSIONS:false}"
+  submissions_collection_name: "${MONGO_SUBMISSIONS_COLLECTION:submissions}"
+  text_fields:
+    - "title"
+    - "author"
+    - "synopsis"
+    - "description"
+  chapter_title_field: "${MONGO_CHAPTER_TITLE_FIELD:title}"
+  chapter_content_field: "${MONGO_CHAPTER_CONTENT_FIELD:content}"
+
+chroma:
+  persist_dir: "${CHROMA_PERSIST_DIR:./chroma_data}"
+  collection_name: "${CHROMA_COLLECTION_NAME:novels_index}"
+
+knowledge_base:
+  enabled: "${KB_ENABLED:true}"
+  pdf_directory: "${KB_PDF_DIRECTORY:./knowledge_base}"
+  auto_embed_on_startup: "${KB_AUTO_EMBED_ON_STARTUP:false}"
+  state_file: "${KB_STATE_FILE:./chroma_data/pdf_ingest_state.json}"
+
+embedding:
+  model_name: "${EMBEDDING_MODEL:BAAI/bge-small-en-v1.5}"
+  provider: "${EMBEDDING_PROVIDER:huggingface_api}"
+  api_base_url: "${HF_ROUTER_BASE_URL:https://router.huggingface.co/hf-inference/models}"
+  api_token: "${HF_API_TOKEN:}"
+  batch_size: "${EMBEDDING_BATCH_SIZE:32}"
+
+llm:
+  model: "${LLM_MODEL:llama-3.1-8b-instant}"
+  groq_api_key: "${GROQ_API_KEY:}"
+  groq_base_url: "${GROQ_BASE_URL:https://api.groq.com/openai/v1}"
+  max_new_tokens: "${LLM_MAX_NEW_TOKENS:350}"
+  temperature: "${LLM_TEMPERATURE:0.2}"
+  top_p: "${LLM_TOP_P:0.9}"
+  timeout_seconds: "${LLM_TIMEOUT_SECONDS:60}"
+
+rag:
+  chunk_size: "${RAG_CHUNK_SIZE:900}"
+  chunk_overlap: "${RAG_CHUNK_OVERLAP:120}"
+  top_k: "${RAG_TOP_K:4}"
+  similarity_cutoff: "${RAG_SIMILARITY_CUTOFF:0.0}"
+
+security:
+  cors_origins:
+    - "${CORS_ORIGIN_1:http://localhost:3000}"
+    - "${CORS_ORIGIN_2:http://localhost:5173}"
+    - "${CORS_ORIGIN_3:http://128.85.64.66:3000}"
+  rate_limit_per_minute: "${RATE_LIMIT_PER_MINUTE:60}"
+
+logging:
+  level: "${LOG_LEVEL:INFO}"

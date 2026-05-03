@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useState, useEffect } from 'react';
 import { useSelector } from 'react-redux'; // Import useSelector for theme
 
@@ -10,7 +11,7 @@ const HpAd2 = () => {
 
   const fetchAdData = async () => {
     try {
-      const response = await fetch('https://api.ru-novel.ru/api/ado', {
+      const response = await fetch(`${API_HOST}/api/ado`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -48,7 +49,7 @@ const HpAd2 = () => {
         ) : adData && adData.image ? (
           <a href={adData.link} className="w-full h-full" target="_blank" rel="noopener noreferrer">
             <img
-              src={adData.image}
+              src={fixImageUrl(adData.image)}
               alt="Advertisement"
               className="w-full h-full"
             />

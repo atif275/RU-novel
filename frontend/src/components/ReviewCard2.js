@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useState } from 'react';
 import { FaStar, FaThumbsUp, FaThumbsDown, FaQuoteLeft, FaTrashAlt } from 'react-icons/fa';
 import DOMPurify from 'dompurify';
@@ -28,7 +29,7 @@ const ReviewSection = ({ reviews, onReviewDelete }) => {
 
   const handleDelete = async (reviewId) => {
     try {
-      await axios.delete(`https://api.ru-novel.ru/api/reviewss/${reviewId}`);
+      await axios.delete(`${API_HOST}/api/reviewss/${reviewId}`);
       onReviewDelete(reviewId); // Notify parent component to remove the review from state
     } catch (err) {
       console.error('Error deleting review:', err);

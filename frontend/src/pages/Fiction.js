@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux'; // Import useSelector to get theme
 import { useParams } from 'react-router-dom';
@@ -26,12 +27,12 @@ function Fiction() {
   useEffect(() => {
     const fetchBookData = async () => {
       try {
-        const response = await axios.get(`https://api.ru-novel.ru/api/books/${id}`);
+        const response = await axios.get(`${API_HOST}/api/books/${id}`);
         setBookData(response.data);
 
         // Fetch author data based on authorName
         //console.log(`Fetching author data for authorName: ${response.data.author}`);
-        const authorResponse = await axios.get(`https://api.ru-novel.ru/api/userssssss/${response.data.author}`);
+        const authorResponse = await axios.get(`${API_HOST}/api/userssssss/${response.data.author}`);
         //console.log('Author Data:', authorResponse.data);
         setAuthorData(authorResponse.data);
       } catch (error) {

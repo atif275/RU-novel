@@ -1,3 +1,4 @@
+import { fixImageUrl } from '../config';
 import React from 'react';
 import { FaBook } from "react-icons/fa";
 import { useNavigate } from 'react-router-dom';
@@ -13,7 +14,7 @@ const FnBanner = ({ title, author, image, fictionId, chapterId, chapterTitle }) 
   return (
     <div className='relative w-full m-0 p-0 h-[170px] lg:h-[200px] bg-slate-950'>
       <img
-        src={image}
+        src={fixImageUrl(image)}
         alt='Banner'
         className="m-0 p-0 w-full h-full object-cover opacity-50"
       />
@@ -32,7 +33,7 @@ const FnBanner = ({ title, author, image, fictionId, chapterId, chapterTitle }) 
 
       {/* Image positioned half in and half out of the Banner component */}
       <img
-        src={image}
+        src={fixImageUrl(image)}
         alt='Character'
         className="absolute left-[10px] lg:left-4 xl:left-10 bottom-[10px] lg:bottom-[-150px] w-[100px] lg:w-[200px] bg-white h-[150px] lg:h-[300px] object-cover border-4"
       />

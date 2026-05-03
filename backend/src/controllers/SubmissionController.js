@@ -72,6 +72,13 @@ exports.rejectSubmission = async (req, res) => {
 exports.addSubmission = async (req, res) => {
     try {
         const { title, genres, tags, warnings, ownershipProof, manualRelease, chapters, description, author, synopsis, image } = req.body;
+        const imagePath = req.file
+          ? `http://localhost:${process.env.PORT || 5001}/uploads/${req.file.filename}`
+          : image;
+
+        if (!imagePath) {
+          return res.status(400).json({ message: 'Cover image is required.' });
+        }
   
         // Check if the fiction title already exists
         const existingTitle = await Submission.findOne({ title });
@@ -93,12 +100,12 @@ exports.addSubmission = async (req, res) => {
         const newSubmission = new Submission({
             title,
         url: title.toLowerCase().replace(/\s+/g, '-'),
-        image, // Save the image path exactly as sent
+        image: imagePath,
         genres: parsedGenres,
         tags: parsedTags,
         warnings: parsedWarnings,
-        ownershipProof: ownershipProof ,
-        manualRelease: manualRelease ,
+        ownershipProof: ownershipProof === true || ownershipProof === 'true',
+        manualRelease: manualRelease === true || manualRelease === 'true',
         chapters: parsedChapters,
         description,
         author,

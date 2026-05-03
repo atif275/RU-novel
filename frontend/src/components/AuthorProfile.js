@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useState, useEffect } from 'react';
 import { FaCalendar, FaInfoCircle, FaBook, FaComment, FaListAlt } from "react-icons/fa";
 import { FaLocationPin } from "react-icons/fa6";
@@ -18,7 +19,7 @@ const AuthorProfile = ({ authorData, authorName }) => {
   useEffect(() => {
     const fetchFollowStatus = async () => {
       try {
-        const response = await axios.get(`https://api.ru-novel.ru/api/userssss/${email}`);
+        const response = await axios.get(`${API_HOST}/api/userssss/${email}`);
         setIsFollowing(response.data.follows.includes(authorName));
       } catch (error) {
         console.error('Error fetching follow status:', error);
@@ -38,7 +39,7 @@ const AuthorProfile = ({ authorData, authorName }) => {
     try {
       const apiEndpoint = isFollowing ? 'unfollow' : 'follow';
       const response = await axios.post(
-        `https://api.ru-novel.ru/api/user/${apiEndpoint}`,
+        `${API_HOST}/api/user/${apiEndpoint}`,
         { authorName, email },
         { withCredentials: true }
       );

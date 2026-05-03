@@ -1,7 +1,8 @@
+import API_HOST from '../config';
 // src/services/apiService.js
 import axios from 'axios';
 
-const API_BASE_URL = 'https://api.ru-novel.ru/api'; // Ensure this matches your backend server URL
+const API_BASE_URL = `${API_HOST}/api`; // Ensure this matches your backend server URL
 
 // Fetch hello message from backend
 export const fetchHelloWorld = async () => {

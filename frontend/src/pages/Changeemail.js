@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useState,useEffect } from "react";
 import { FaPen, FaEnvelope, FaArrowLeft, FaPaperPlane, FaCheckCircle, FaCogs } from "react-icons/fa";
 import { useSelector } from 'react-redux';
@@ -80,7 +81,7 @@ const myOptions = [
         e.preventDefault();
         if (newEmail === confirmEmail) {
             try {
-                const response = await axios.put('https://api.ru-novel.ru/api/update-email', {
+                const response = await axios.put(`${API_HOST}/api/update-email`, {
                     currentEmail: currentUser.email,
                     newEmail: newEmail
                 });

@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
@@ -24,9 +25,9 @@ function AdminFiction() {
   useEffect(() => {
     const fetchBookData = async () => {
       try {
-        const response = await axios.get(`https://api.ru-novel.ru/api/booksss/${id}`);
+        const response = await axios.get(`${API_HOST}/api/booksss/${id}`);
         setBookData(response.data);
-        const authorResponse = await axios.get(`https://api.ru-novel.ru/api/userssssss/${response.data.author}`);
+        const authorResponse = await axios.get(`${API_HOST}/api/userssssss/${response.data.author}`);
         //console.log('Author Data:', authorResponse.data);
         setAuthorData(authorResponse.data);
       } catch (error) {

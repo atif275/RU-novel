@@ -52,7 +52,7 @@ async (accessToken, refreshToken, profile, done) => {
 passport.use(new FacebookStrategy({
   clientID: facebookID,
   clientSecret: facebookSecret,
-  callbackURL: 'https://api.ru-novel.ru/auth/facebook/callback',
+  callbackURL: 'http://localhost:5001/auth/facebook/callback',
   profileFields: ['id', 'displayName', 'photos', 'email'],  // Ensure 'email' is here
   scope: ['email']  // Request email scope
 },

@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import Slider from 'react-slick';
@@ -13,7 +14,7 @@ const OtherAlsoLiked = () => {
   useEffect(() => {
     const fetchBooks = async () => {
       try {
-        const response = await axios.get('https://api.ru-novel.ru/api/bookthreads');
+        const response = await axios.get(`${API_HOST}/api/bookthreads`);
         const data = response.data;
         if (data.success && Array.isArray(data.data)) {
           setBooks(data.data); // Access the array inside the data object
@@ -111,7 +112,7 @@ const OtherAlsoLiked = () => {
           <div key={book._id} className="px-2">
             <div className={`shadow-lg flex flex-row gap-4 h-[182px] w-full p-2 text-[12px] font-bold overflow-hidden ${cardStyles}`}>
               <img
-                src={book.image}
+                src={fixImageUrl(book.image)}
                 alt={book.title}
                 className="w-[100px] h-[150px] object-cover rounded-sm"
               />

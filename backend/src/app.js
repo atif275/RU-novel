@@ -45,7 +45,7 @@ app.use(express.json());
 const corsOptions = {
   origin: function (origin, callback) {
     console.log("Request Origin:", origin);  // Log origin for debugging
-    const allowedOrigins = ['https://ru-novel.ru', 'https://www.ru-novel.ru', 'http://localhost:3000'];
+    const allowedOrigins = ['http://localhost:3000', 'https://www.ru-novel.ru', 'http://128.85.64.66:3000'];
     if (allowedOrigins.includes(origin) || !origin) {  // Allow no-origin requests for server-to-server or Postman
       callback(null, true);  // Allow the request
     } else {
@@ -85,7 +85,17 @@ const checkout = new YooCheckout({
 
  //app.use("/auth", authRoute);
 // MongoDB connection
-mongoose.connect(process.env.MONGODB_URI, { useNewUrlParser: true, useUnifiedTopology: true })
+const mongoUri =
+  process.env.MONGODB_URI ||
+  // Local dev default to avoid Atlas SRV DNS issues
+  'mongodb://127.0.0.1:27017/ru_novel';
+if (!mongoUri) {
+  console.error('MongoDB connection error: MONGODB_URI is not set (check `backend/.env`).');
+} else {
+mongoose
+  .connect(mongoUri, {
+    serverSelectionTimeoutMS: 8000,
+  })
   .then(() => {
     console.log('MongoDB connected');
     
@@ -96,7 +106,25 @@ mongoose.connect(process.env.MONGODB_URI, { useNewUrlParser: true, useUnifiedTop
   })
   .catch(err => {
     console.error('MongoDB connection error:', err);
+
+    // Common local-dev failure with Atlas SRV URLs: DNS blocks/refuses SRV queries.
+    // In that case you can switch to a standard (non-SRV) mongodb:// connection string
+    // from Atlas "Connect" -> "Drivers", or fix your DNS (e.g. 1.1.1.1 / 8.8.8.8).
+    if (
+      (err && err.syscall === 'querySrv' && err.code === 'ECONNREFUSED') ||
+      (typeof err?.message === 'string' && err.message.includes('querySrv'))
+    ) {
+      console.error(
+        [
+          'It looks like your network/DNS is refusing MongoDB SRV lookups.',
+          'Fix options:',
+          '1) Change your DNS server to 1.1.1.1 or 8.8.8.8 and retry.',
+          '2) Replace MONGODB_URI with a non-SRV Atlas URI (mongodb://...:27017, multiple hosts).',
+        ].join('\n')
+      );
+    }
   });
+}
 
 
 
@@ -125,7 +153,7 @@ app.post('/api/create-payment', async (req, res) => {
         },
         confirmation: {
           type: 'redirect',  // We want to redirect the user to YooMoney’s payment page
-          return_url: `https://ru-novel.ru/premium?success=true`,  // Accessing payment ID after the response is received
+          return_url: `http://localhost:3000/premium?success=true`,  // Accessing payment ID after the response is received
         },
         description: `${plan} Subscription`,  // Description of the payment
         receipt: {
@@ -497,9 +525,9 @@ app.get('/auth/google/callback',
     const userEmail = req.user.email;
     //console.log('userEmail at calback ===:' +userEmail);
     if (req.user.isNewUser) {
-      res.redirect(`https://ru-novel.ru/google/account?email=${encodeURIComponent(userEmail)}`);
+      res.redirect(`http://localhost:3000/google/account?email=${encodeURIComponent(userEmail)}`);
     } else  {
-      res.redirect(`https://ru-novel.ru?email=${encodeURIComponent(userEmail)}`);
+      res.redirect(`http://localhost:3000?email=${encodeURIComponent(userEmail)}`);
       
     }
     
@@ -512,21 +540,21 @@ app.get('/auth/facebook',
 
 app.get('/auth/facebook/callback',
   passport.authenticate('facebook', {
-    failureRedirect: 'https://ru-novel.ru/error' // Redirects if authentication fails
+    failureRedirect: 'http://localhost:3000/error' // Redirects if authentication fails
   }),
   (req, res) => {
     const userEmail = req.user.email; // Extract the email from req.user
     //console.log('facebook userEmail at calback ===:' +userEmail);
     if (!userEmail) {
       // Redirect to an error page if the email is missing
-      return res.redirect('https://ru-novel.ru/error');
+      return res.redirect('http://localhost:3000/error');
     }
 
     // Handle redirection based on whether the user is new or returning
     if (req.user.isNewUser) {
-      res.redirect(`https://ru-novel.ru/facebook/account?email=${encodeURIComponent(userEmail)}`);
+      res.redirect(`http://localhost:3000/facebook/account?email=${encodeURIComponent(userEmail)}`);
     } else {
-      res.redirect(`https://ru-novel.ru?email=${encodeURIComponent(userEmail)}`);
+      res.redirect(`http://localhost:3000?email=${encodeURIComponent(userEmail)}`);
     }
   }
 );
@@ -536,7 +564,7 @@ app.get('/auth/facebook/callback',
 app.get('/auth/google/callback/link', 
   LinkPassport.authenticate('google-link', { failureRedirect: '/account/externallogins' }),
   (req, res) => {
-    res.redirect('https://ru-novel.ru/account/externallogins?status=success&provider=google');
+    res.redirect('http://localhost:3000/account/externallogins?status=success&provider=google');
   }
 );
 
@@ -544,7 +572,7 @@ app.get('/auth/google/callback/link',
 app.get('/auth/facebook/callback/link',
   LinkPassport.authenticate('facebook-link', { failureRedirect: '/account/externallogins' }),
   (req, res) => {
-    res.redirect('https://ru-novel.ru/account/externallogins?status=success&provider=facebook');
+    res.redirect('http://localhost:3000/account/externallogins?status=success&provider=facebook');
   }
 );
 
@@ -592,6 +620,8 @@ app.use('/api', threadRoutes);
 app.use('/api', bookThreadRoutes);
 app.use('/api', submissionRoutes);
 app.use('/', require('../router/routes'));
+const chapterRoutes = require('./routes/chapterRoutes');
+app.use('/api/chapters', chapterRoutes);
 
 
 

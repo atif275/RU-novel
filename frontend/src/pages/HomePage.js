@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 // src/pages/HomePage.js
 import React, { useState,useEffect } from 'react';
 import PostFooter from '../components/PostFooter';
@@ -38,7 +39,7 @@ const HomePage = () => {
     //   if (userEmail) {
     //     const fetchUserData = async () => {
     //       try {
-    //         const response = await fetch(`https://api.ru-novel.ru/api/users/${encodeURIComponent(userEmail)}`);
+    //         const response = await fetch(`${API_HOST}/api/users/${encodeURIComponent(userEmail)}`);
     //         if (response.ok) {
     //           const data = await response.json();
     //           // //console.log('Fetched data:', data); // Check the fetched data
@@ -63,10 +64,17 @@ const HomePage = () => {
       // //console.log('Fetched userEmail:', userEmail); // Check if userEmail is correctly fetched
 
       if (userEmail) {
+        if (localStorage.getItem('forceLoggedOut') === '1') {
+          window.history.replaceState({}, document.title, window.location.pathname);
+          return;
+        }
+        // Prevent persistent auto-login via stored URL query params
+        // (e.g. browser restoring `/?email=...` on restart)
+        window.history.replaceState({}, document.title, window.location.pathname);
         localStorage.setItem('userEmail',userEmail)
         const fetchUserData = async () => {
           try {
-            const response = await fetch(`https://api.ru-novel.ru/api/users/${encodeURIComponent(userEmail)}`);
+            const response = await fetch(`${API_HOST}/api/users/${encodeURIComponent(userEmail)}`);
             if (response.ok) {
               const data = await response.json();
               // //console.log('Fetched data:', data); // Check the fetched data

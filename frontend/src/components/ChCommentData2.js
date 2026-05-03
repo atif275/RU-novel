@@ -84,7 +84,7 @@ const ChCommentData = ({ comments, onReply, onRep, onReplyRep }) => {
               {showReplyEditor && selectedCommentId === comment._id && (
                 <div className="mt-4 ml-8">
                   <Editor
-                    apiKey="cezgao67zddrqy0u741tep7k5b5az37uqjv1zvg3uslu7xj3"
+                    apiKey="x3i0gf8s4vw2unrm6h651vb6bhw16gs7upf3f1o2zpwejc69"
                     value={replyContent}
                     init={{
                       height: 150,

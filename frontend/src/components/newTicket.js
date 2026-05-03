@@ -1,3 +1,4 @@
+import API_HOST from '../config';
 import React, { useEffect, useRef } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTag, faGlobe, faPuzzlePiece } from '@fortawesome/free-solid-svg-icons';
@@ -21,7 +22,7 @@ const SupportTicketForm = () => {
 
   const fetchUserData = async () => {
     try {
-      const response = await fetch("https://api.ru-novel.ru/api/idea", {
+      const response = await fetch(`${API_HOST}/api/idea`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -52,7 +53,7 @@ const SupportTicketForm = () => {
     e.preventDefault();
 
     try {
-      const response = await fetch("https://api.ru-novel.ru/api/ticket", {
+      const response = await fetch(`${API_HOST}/api/ticket`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

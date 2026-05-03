@@ -1,3 +1,4 @@
+import API_HOST, { fixImageUrl } from '../config';
 import React, { useState, useEffect } from 'react';
 import { FaBook } from "react-icons/fa";
 import { useNavigate } from 'react-router-dom';
@@ -13,7 +14,7 @@ const FnBanner = ({ title, author, image, fictionId, chapterId, chapterTitle }) 
     const checkIfReading = async () => {
       if (email) {
         try {
-          const response = await axios.get(`https://api.ru-novel.ru/api/userssss/${email}`);
+          const response = await axios.get(`${API_HOST}/api/userssss/${email}`);
           const userData = response.data;
           if (userData.reading && userData.reading.includes(title)) {
             setButtonText('Continue Reading');
@@ -33,10 +34,10 @@ const FnBanner = ({ title, author, image, fictionId, chapterId, chapterTitle }) 
     if (email) {
       try {
         // Increment views
-        await axios.post(`https://api.ru-novel.ru/api/book/${encodeURIComponent(title)}/increment-views`);
+        await axios.post(`${API_HOST}/api/book/${encodeURIComponent(title)}/increment-views`);
 
         // Add the book to the reading list
-        const response = await axios.post(`https://api.ru-novel.ru/api/user/reading`, {
+        const response = await axios.post(`${API_HOST}/api/user/reading`, {
           email,
           bookName: title,
         });
@@ -54,7 +55,7 @@ const FnBanner = ({ title, author, image, fictionId, chapterId, chapterTitle }) 
   return (
     <div className='relative w-full m-0 p-0 h-[170px] lg:h-[200px] bg-slate-950'>
       <img
-        src={image}
+        src={fixImageUrl(image)}
         alt='Banner'
         className="m-0 p-0 w-full h-full object-cover opacity-50"
       />
@@ -72,7 +73,7 @@ const FnBanner = ({ title, author, image, fictionId, chapterId, chapterTitle }) 
       </div>
 
       <img
-        src={image}
+        src={fixImageUrl(image)}
         alt='Character'
         className="absolute left-[10px] lg:left-4 xl:left-10 bottom-[10px] lg:bottom-[-150px] w-[100px] lg:w-[200px] bg-white h-[150px] lg:h-[300px] object-cover border-4"
       />
